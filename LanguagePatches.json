@@ -1,0 +1,22 @@
+{
+  "Chinese": {
+    "ArchiveHash": "6252f9afef8471f5dedbc29939ab7162d6b2881be2e6b038b9c3db5799a692f2",
+    "PatchHash": "0806a1534d5ab983f51decb982e3b368aa05c9d72d547a3bd444970fb53e86e8"
+  },
+  "Russian": {
+    "ArchiveHash": "6fbcafaed76fcd66999c4769f3251a08f208be5060e35c45f557e7f3248b5612",
+    "PatchHash": "812a25377e21a87ca232c0220c02f94362460f3108aeca24bc8ab93efe42aa6c"
+  },
+  "French": {
+    "ArchiveHash": "b05fc463bdb14116d46655768fcfb51e35d82eb0b8fed33f462f4ba9ae52ea1f",
+    "PatchHash": "176692b5079ddf5b71be1af753f6b27711e88c03a1de1e6ba416e1bd72cb0452"
+  },
+  "German": {
+    "ArchiveHash": "45fc9e08205ed8f5ac621882352f3793d2ca4aa23c596bdab3c75a599f395bbf",
+    "PatchHash": "6ce1cde2d1bd2831f9ea3c39b3fff9d941851ab6b13b22442b1e98e2ccbc3b29"
+  },
+  "Japanese": {
+    "ArchiveHash": "b2e298de12b4b207ee8474e57eb306c8dcc7e9b77ebe59747fab525da3b98129",
+    "PatchHash": "e590efce94ec20510d8f73c6ea7368623d71aafe96241b88eee8564ea3718871"
+  }
+}
