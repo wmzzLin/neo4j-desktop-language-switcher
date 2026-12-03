@@ -1,0 +1,259 @@
+About	О программе	À propos	Über die Anwendung	アプリについて
+Actions	Действия	Actions	Aktionen	操作
+Add connection	Добавить подключение	Ajouter une connexion	Verbindung hinzufügen	接続を追加
+Add existing connection	Добавить существующее подключение	Ajouter une connexion existante	Vorhandene Verbindung hinzufügen	既存の接続を追加
+Add existing local instance	Добавить существующий локальный экземпляр	Ajouter une instance locale existante	Vorhandene lokale Instanz hinzufügen	既存のローカルインスタンスを追加
+Add new connection	Добавить новое подключение	Ajouter une nouvelle connexion	Neue Verbindung hinzufügen	新しい接続を追加
+Add remote connection	Добавить удалённое подключение	Ajouter une connexion distante	Remoteverbindung hinzufügen	リモート接続を追加
+Add tag	Добавить тег	Ajouter un tag	Tag hinzufügen	タグを追加
+Add to or remove from projects	Добавить в проекты или удалить из них	Ajouter à des projets ou en retirer	Zu Projekten hinzufügen oder daraus entfernen	プロジェクトに追加または削除
+Allow overwriting	Разрешить перезапись	Autoriser l’écrasement	Überschreiben zulassen	上書きを許可
+All instances	Все экземпляры	Toutes les instances	Alle Instanzen	すべてのインスタンス
+All projects	Все проекты	Tous les projets	Alle Projekte	すべてのプロジェクト
+Ascending	По возрастанию	Croissant	Aufsteigend	昇順
+Authentication	Аутентификация	Authentification	Authentifizierung	認証
+Back	Назад	Retour	Zurück	戻る
+Browse	Обзор	Parcourir	Durchsuchen	参照
+Browse instances	Просмотреть экземпляры	Parcourir les instances	Instanzen durchsuchen	インスタンスを参照
+Cancel	Отмена	Annuler	Abbrechen	キャンセル
+Certificates	Сертификаты	Certificats	Zertifikate	証明書
+Change log	Журнал изменений	Journal des modifications	Änderungsprotokoll	変更履歴
+Choose target destination	Выберите место назначения	Choisir la destination	Ziel auswählen	保存先を選択
+Clear	Очистить	Effacer	Leeren	消去
+Clone	Клонировать	Cloner	Klonen	複製
+Clone existing instances	Клонировать существующие экземпляры	Cloner des instances existantes	Vorhandene Instanzen klonen	既存のインスタンスを複製
+Cloned	Клонировано	Clonage terminé	Geklont	複製済み
+Cloning	Клонирование	Clonage en cours	Wird geklont	複製中
+Close	Закрыть	Fermer	Schließen	閉じる
+Cloud	Облако	Cloud	Cloud	クラウド
+Color	Цвет	Couleur	Farbe	色
+Community	Сообщество	Communauté	Community	コミュニティ
+Configuration	Конфигурация	Configuration	Konfiguration	構成
+Configure ports	Настроить порты	Configurer les ports	Ports konfigurieren	ポートを設定
+Confirm	Подтвердить	Confirmer	Bestätigen	確認
+Connect	Подключиться	Se connecter	Verbinden	接続
+Connect now	Подключиться сейчас	Se connecter maintenant	Jetzt verbinden	今すぐ接続
+Connect to instance	Подключиться к экземпляру	Se connecter à l’instance	Mit Instanz verbinden	インスタンスに接続
+Connect with credentials	Подключиться с учётными данными	Se connecter avec des identifiants	Mit Anmeldedaten verbinden	認証情報を使用して接続
+Connect to Aura	Подключиться к Aura	Se connecter à Aura	Mit Aura verbinden	Aura に接続
+Connected to Aura	Подключено к Aura	Connecté à Aura	Mit Aura verbunden	Aura に接続済み
+Connection	Подключение	Connexion	Verbindung	接続
+Connection name	Имя подключения	Nom de la connexion	Verbindungsname	接続名
+Connection URI	URI подключения	URI de connexion	Verbindungs-URI	接続 URI
+Connection URL	URL подключения	URL de connexion	Verbindungs-URL	接続 URL
+Connection details	Сведения о подключении	Détails de la connexion	Verbindungsdetails	接続の詳細
+Connections	Подключения	Connexions	Verbindungen	接続
+Continue	Продолжить	Continuer	Fortfahren	続行
+Copy	Копировать	Copier	Kopieren	コピー
+Copy connection URI	Копировать URI подключения	Copier l’URI de connexion	Verbindungs-URI kopieren	接続 URI をコピー
+Copy to clipboard	Копировать в буфер обмена	Copier dans le presse-papiers	In Zwischenablage kopieren	クリップボードにコピー
+Create	Создать	Créer	Erstellen	作成
+Create Instance	Создать экземпляр	Créer une instance	Instanz erstellen	インスタンスを作成
+Create instance	Создать экземпляр	Créer une instance	Instanz erstellen	インスタンスを作成
+Create database	Создать базу данных	Créer une base de données	Datenbank erstellen	データベースを作成
+Create database user	Создать пользователя базы данных	Créer un utilisateur de la base de données	Datenbankbenutzer erstellen	データベースユーザーを作成
+Create a local Neo4j instance and assign it to a project along the way. Projects keep related instances and resources together, so your work is easier to navigate.	Создайте локальный экземпляр Neo4j и назначьте его проекту. Проекты объединяют связанные экземпляры и ресурсы.	Créez une instance Neo4j locale et associez-la à un projet. Les projets regroupent les instances et les ressources associées.	Erstellen Sie eine lokale Neo4j-Instanz und ordnen Sie sie einem Projekt zu. Projekte bündeln zusammengehörige Instanzen und Ressourcen.	ローカルの Neo4j インスタンスを作成してプロジェクトに割り当てます。関連するインスタンスやリソースをプロジェクトでまとめて管理できます。
+Create local instance	Создать локальный экземпляр	Créer une instance locale	Lokale Instanz erstellen	ローカルインスタンスを作成
+Create new	Создать	Créer	Neu erstellen	新規作成
+Create project	Создать проект	Créer un projet	Projekt erstellen	プロジェクトを作成
+Create your first instance	Создайте первый экземпляр	Créer votre première instance	Erste Instanz erstellen	最初のインスタンスを作成
+Create your first project	Создайте первый проект	Créer votre premier projet	Erstes Projekt erstellen	最初のプロジェクトを作成
+Dark	Тёмная	Sombre	Dunkel	ダーク
+Dashboards	Панели мониторинга	Tableaux de bord	Dashboards	ダッシュボード
+Data services	Сервисы данных	Services de données	Datendienste	データサービス
+Data source	Источник данных	Source de données	Datenquelle	データソース
+Database	База данных	Base de données	Datenbank	データベース
+Database load failed	Не удалось загрузить базу данных	Échec du chargement de la base de données	Datenbank konnte nicht geladen werden	データベースの読み込みに失敗
+Database name	Имя базы данных	Nom de la base de données	Datenbankname	データベース名
+Database release notes	Примечания к выпуску базы данных	Notes de version de la base de données	Versionshinweise zur Datenbank	データベースのリリースノート
+Database user	Пользователь базы данных	Utilisateur de la base de données	Datenbankbenutzer	データベースユーザー
+Database credentials	Учётные данные базы	Identifiants de la base de données	Datenbank-Anmeldedaten	データベース認証情報
+Databases	Базы данных	Bases de données	Datenbanken	データベース
+Default	По умолчанию	Par défaut	Standard	既定
+Delete	Удалить	Supprimer	Löschen	削除
+Delete project	Удалить проект	Supprimer le projet	Projekt löschen	プロジェクトを削除
+Deploy to Neo4j Aura	Развернуть в Neo4j Aura	Déployer sur Neo4j Aura	In Neo4j Aura bereitstellen	Neo4j Aura にデプロイ
+Descending	По убыванию	Décroissant	Absteigend	降順
+Deselect file	Снять выбор файла	Désélectionner le fichier	Dateiauswahl aufheben	ファイルの選択を解除
+Details	Сведения	Détails	Details	詳細
+Disconnect	Отключиться	Se déconnecter	Trennen	切断
+Dismiss	Закрыть уведомление	Ignorer	Ausblenden	通知を閉じる
+Documentation	Документация	Documentation	Dokumentation	ドキュメント
+Download now	Скачать сейчас	Télécharger maintenant	Jetzt herunterladen	今すぐダウンロード
+Downloading update	Загрузка обновления	Téléchargement de la mise à jour	Update wird heruntergeladen	更新をダウンロード中
+Edit	Правка	Édition	Bearbeiten	編集
+Edit project	Редактировать проект	Modifier le projet	Projekt bearbeiten	プロジェクトを編集
+Edit tags	Редактировать теги	Modifier les tags	Tags bearbeiten	タグを編集
+Edition	Редакция	Édition	Edition	エディション
+Enter a name for the copied instance	Введите имя копии экземпляра	Saisir le nom de l’instance copiée	Namen für die kopierte Instanz eingeben	複製したインスタンスの名前を入力
+Enter database name	Введите имя базы данных	Saisir le nom de la base de données	Datenbanknamen eingeben	データベース名を入力
+Enter instance name	Введите имя экземпляра	Saisir le nom de l’instance	Instanznamen eingeben	インスタンス名を入力
+Enter tag name	Введите имя тега	Saisir le nom du tag	Tag-Namen eingeben	タグ名を入力
+Error	Ошибка	Erreur	Fehler	エラー
+Error details	Сведения об ошибке	Détails de l’erreur	Fehlerdetails	エラーの詳細
+Explore	Исследовать	Explorer	Erkunden	探索
+Export	Экспорт	Exporter	Exportieren	エクスポート
+Export .dump	Экспорт в .dump	Exporter en .dump	Als .dump exportieren	.dump にエクスポート
+Export database to .dump	Экспорт базы данных в .dump	Exporter la base en .dump	Datenbank als .dump exportieren	データベースを .dump にエクスポート
+Export databases to .dump	Экспорт баз данных в .dump	Exporter les bases en .dump	Datenbanken als .dump exportieren	データベースを .dump にエクスポート
+Feedback	Отзывы	Avis	Feedback	フィードバック
+Filter	Фильтр	Filtrer	Filtern	絞り込み
+Filter your instances and connections	Фильтровать экземпляры и подключения	Filtrer les instances et les connexions	Instanzen und Verbindungen filtern	インスタンスと接続を絞り込む
+General and privacy	Общие настройки и конфиденциальность	Général et confidentialité	Allgemein und Datenschutz	一般とプライバシー
+Get started	Начать	Commencer	Erste Schritte	開始
+Got it	Понятно	Compris	Verstanden	了解
+Graph	Граф	Graphe	Graph	グラフ
+Guide	Руководство	Guide	Anleitung	ガイド
+Help	Справка	Aide	Hilfe	ヘルプ
+Help & learn	Справка и обучение	Aide et ressources	Hilfe und Lernmaterial	ヘルプと学習
+History	История	Historique	Verlauf	履歴
+Host	Хост	Hôte	Host	ホスト
+Import	Импорт	Importer	Importieren	インポート
+Import offline resources	Импортировать офлайн-ресурсы	Importer des ressources hors ligne	Offline-Ressourcen importieren	オフラインリソースをインポート
+Importing offline resources	Импорт офлайн-ресурсов	Importation des ressources hors ligne	Offline-Ressourcen werden importiert	オフラインリソースをインポート中
+Installing	Установка	Installation en cours	Wird installiert	インストール中
+Instance	Экземпляр	Instance	Instanz	インスタンス
+Instance details	Сведения об экземпляре	Détails de l’instance	Instanzdetails	インスタンスの詳細
+Instance folder	Папка экземпляра	Dossier de l’instance	Instanzordner	インスタンスフォルダー
+Instance name	Имя экземпляра	Nom de l’instance	Instanzname	インスタンス名
+Instance name cannot be empty	Имя экземпляра не может быть пустым	Le nom de l’instance est obligatoire	Der Instanzname darf nicht leer sein	インスタンス名を入力してください
+Instance status	Состояние экземпляра	État de l’instance	Instanzstatus	インスタンスの状態
+Instances	Экземпляры	Instances	Instanzen	インスタンス
+Interface theme	Тема интерфейса	Thème de l’interface	Oberflächendesign	インターフェースのテーマ
+Java distributions	Дистрибутивы Java	Distributions Java	Java-Distributionen	Java ディストリビューション
+Last started at	Последний запуск	Dernier démarrage	Zuletzt gestartet	最終起動時刻
+Learn more	Подробнее	En savoir plus	Mehr erfahren	詳細を見る
+License agreement	Лицензионное соглашение	Contrat de licence	Lizenzvereinbarung	ライセンス契約
+Licenses	Лицензии	Licences	Lizenzen	ライセンス
+Light	Светлая	Clair	Hell	ライト
+Load database from file	Загрузить базу данных из файла	Charger une base depuis un fichier	Datenbank aus Datei laden	ファイルからデータベースを読み込む
+Load from .dump, .backup or .tar (optional)	Загрузить из .dump, .backup или .tar (необязательно)	Charger depuis un fichier .dump, .backup ou .tar (facultatif)	Aus .dump, .backup oder .tar laden (optional)	.dump、.backup、.tar から読み込む（任意）
+Loading data into database failed	Не удалось загрузить данные в базу	Échec du chargement des données dans la base	Daten konnten nicht in die Datenbank geladen werden	データベースへのデータ読み込みに失敗
+Loading…	Загрузка…	Chargement…	Wird geladen…	読み込み中…
+Local instances	Локальные экземпляры	Instances locales	Lokale Instanzen	ローカルインスタンス
+Local PAC file	Локальный файл PAC	Fichier PAC local	Lokale PAC-Datei	ローカル PAC ファイル
+Logs	Журналы	Journaux	Protokolle	ログ
+Manage local upgrades, backups and plugins	Управление обновлениями, копиями и плагинами	Gérer les mises à niveau, sauvegardes et extensions locales	Lokale Upgrades, Sicherungen und Plugins verwalten	ローカルのアップグレード、バックアップ、プラグインを管理
+Manage this instance	Управлять экземпляром	Gérer cette instance	Diese Instanz verwalten	このインスタンスを管理
+More actions	Другие действия	Autres actions	Weitere Aktionen	その他の操作
+More instance actions	Другие действия с экземпляром	Autres actions sur l’instance	Weitere Instanzaktionen	インスタンスのその他の操作
+More ports	Дополнительные порты	Autres ports	Weitere Ports	その他のポート
+Name	Имя	Nom	Name	名前
+Neo4j versions	Версии Neo4j	Versions de Neo4j	Neo4j-Versionen	Neo4j のバージョン
+New	Новый	Nouveau	Neu	新規
+Next	Далее	Suivant	Weiter	次へ
+No instances found	Экземпляры не найдены	Aucune instance trouvée	Keine Instanzen gefunden	インスタンスが見つかりません
+No matching results	Нет совпадений	Aucun résultat correspondant	Keine passenden Ergebnisse	一致する結果がありません
+No projects yet	Проектов пока нет	Aucun projet pour le moment	Noch keine Projekte	プロジェクトはまだありません
+No remote connections found	Удалённые подключения не найдены	Aucune connexion distante trouvée	Keine Remoteverbindungen gefunden	リモート接続が見つかりません
+No results found	Результаты не найдены	Aucun résultat	Keine Ergebnisse gefunden	結果が見つかりません
+No tags yet.	Тегов пока нет.	Aucun tag pour le moment.	Noch keine Tags.	タグはまだありません。
+Not now	Не сейчас	Pas maintenant	Nicht jetzt	後で
+Offline	Офлайн	Hors ligne	Offline	オフライン
+Offline resources	Офлайн-ресурсы	Ressources hors ligne	Offline-Ressourcen	オフラインリソース
+Open	Открыть	Ouvrir	Öffnen	開く
+Open folder	Открыть папку	Ouvrir le dossier	Ordner öffnen	フォルダーを開く
+Open logs folder	Открыть папку журналов	Ouvrir le dossier des journaux	Protokollordner öffnen	ログフォルダーを開く
+Open menu	Открыть меню	Ouvrir le menu	Menü öffnen	メニューを開く
+Open path in terminal	Открыть путь в терминале	Ouvrir le chemin dans le terminal	Pfad im Terminal öffnen	ターミナルでパスを開く
+Open organization menu	Открыть меню организации	Ouvrir le menu de l’organisation	Organisationsmenü öffnen	組織メニューを開く
+Open project menu	Открыть меню проектов	Ouvrir le menu du projet	Projektmenü öffnen	プロジェクトメニューを開く
+Order by	Упорядочить по	Classer par	Anordnen nach	並び順
+Overview	Обзор	Vue d’ensemble	Übersicht	概要
+Overwrite and continue	Перезаписать и продолжить	Écraser et continuer	Überschreiben und fortfahren	上書きして続行
+Password	Пароль	Mot de passe	Passwort	パスワード
+Personal	Личное	Personnel	Persönlich	個人用
+Path	Путь	Chemin	Pfad	パス
+Path:	Путь :	Chemin :	Pfad:	パス：
+Plugins	Плагины	Extensions	Plugins	プラグイン
+Port	Порт	Port	Port	ポート
+Ports	Порты	Ports	Ports	ポート
+Ports overview	Обзор портов	Aperçu des ports	Portübersicht	ポートの概要
+Preferences	Настройки	Préférences	Einstellungen	環境設定
+Previous	Назад	Précédent	Zurück	前へ
+Privacy notice	Уведомление о конфиденциальности	Avis de confidentialité	Datenschutzhinweis	プライバシー通知
+Projects	Проекты	Projets	Projekte	プロジェクト
+Protocol	Протокол	Protocole	Protokoll	プロトコル
+Proxy configuration	Конфигурация прокси	Configuration du proxy	Proxy-Konfiguration	プロキシ構成
+Proxy type	Тип прокси	Type de proxy	Proxy-Typ	プロキシの種類
+Query	Запросы	Requêtes	Abfragen	クエリ
+Query history	История запросов	Historique des requêtes	Abfrageverlauf	クエリ履歴
+RAW	Исходные данные	Données brutes	Rohdaten	未加工データ
+Refresh databases	Обновить список баз данных	Actualiser les bases de données	Datenbankliste aktualisieren	データベース一覧を更新
+Release notes	Примечания к выпуску	Notes de version	Versionshinweise	リリースノート
+Remote connections	Удалённые подключения	Connexions distantes	Remoteverbindungen	リモート接続
+Restart instance	Перезапустить экземпляр	Redémarrer l’instance	Instanz neu starten	インスタンスを再起動
+Restart now	Перезапустить сейчас	Redémarrer maintenant	Jetzt neu starten	今すぐ再起動
+Reset default ports	Восстановить стандартные порты	Rétablir les ports par défaut	Standardports wiederherstellen	既定のポートに戻す
+Restore terminal	Восстановить терминал	Rétablir le terminal	Terminal wiederherstellen	ターミナルを復元
+Minimize terminal	Свернуть терминал	Réduire le terminal	Terminal minimieren	ターミナルを最小化
+Run query	Выполнить запрос	Exécuter la requête	Abfrage ausführen	クエリを実行
+Save	Сохранить	Enregistrer	Speichern	保存
+Save all ports	Сохранить все порты	Enregistrer tous les ports	Alle Ports speichern	すべてのポートを保存
+Saved Cypher	Сохранённые запросы Cypher	Requêtes Cypher enregistrées	Gespeicherte Cypher-Abfragen	保存済みの Cypher
+Search	Поиск	Rechercher	Suchen	検索
+Search for project	Найти проект	Rechercher un projet	Projekt suchen	プロジェクトを検索
+Security	Безопасность	Sécurité	Sicherheit	セキュリティ
+Select a database	Выберите базу данных	Sélectionner une base de données	Datenbank auswählen	データベースを選択
+Select a database to load into, the database must be overwritten to load the data.	Выберите базу данных для загрузки. Данные в ней будут перезаписаны.	Sélectionnez la base cible. Elle sera écrasée lors du chargement des données.	Wählen Sie die Zieldatenbank aus. Sie wird beim Laden der Daten überschrieben.	読み込み先のデータベースを選択してください。データの読み込み時に上書きされます。
+Select another instance	Выбрать другой экземпляр	Sélectionner une autre instance	Andere Instanz auswählen	別のインスタンスを選択
+Select backup	Выбрать резервную копию	Sélectionner une sauvegarde	Sicherung auswählen	バックアップを選択
+Select file	Выбрать файл	Sélectionner un fichier	Datei auswählen	ファイルを選択
+Settings	Настройки	Paramètres	Einstellungen	設定
+Show details	Показать сведения	Afficher les détails	Details anzeigen	詳細を表示
+Show running/active on top	Показывать запущенные и активные сверху	Afficher les éléments actifs en premier	Laufende und aktive Einträge zuerst anzeigen	実行中またはアクティブな項目を先頭に表示
+Sort by	Сортировать по	Trier par	Sortieren nach	並べ替え
+Start	Запустить	Démarrer	Starten	起動
+Start instance	Запустить экземпляр	Démarrer l’instance	Instanz starten	インスタンスを起動
+Start instance to create databases	Запустите экземпляр для создания баз данных	Démarrez l’instance pour créer des bases	Instanz zum Erstellen von Datenbanken starten	データベースを作成するにはインスタンスを起動
+Start instance to delete the database	Запустите экземпляр для удаления базы данных	Démarrez l’instance pour supprimer la base	Instanz zum Löschen der Datenbank starten	データベースを削除するにはインスタンスを起動
+Stop	Остановить	Arrêter	Stoppen	停止
+Stop instance	Остановить экземпляр	Arrêter l’instance	Instanz stoppen	インスタンスを停止
+Stop instance to clone	Остановите экземпляр для клонирования	Arrêtez l’instance pour la cloner	Instanz zum Klonen stoppen	複製するにはインスタンスを停止
+Stop instance to delete	Остановите экземпляр для удаления	Arrêtez l’instance pour la supprimer	Instanz zum Löschen stoppen	削除するにはインスタンスを停止
+Stop instance to dump the database	Остановите экземпляр для создания дампа базы данных	Arrêtez l’instance pour créer un dump de la base	Instanz zum Erstellen eines Datenbank-Dumps stoppen	ダンプを作成するにはインスタンスを停止
+Stop instance to export .dump	Остановите экземпляр для экспорта в .dump	Arrêtez l’instance pour exporter en .dump	Instanz für den .dump-Export stoppen	.dump にエクスポートするにはインスタンスを停止
+Stop instance to load from file	Остановите экземпляр для загрузки из файла	Arrêtez l’instance pour charger depuis un fichier	Instanz zum Laden aus einer Datei stoppen	ファイルから読み込むにはインスタンスを停止
+Stop instance to load the database	Остановите экземпляр для загрузки базы данных	Arrêtez l’instance pour charger la base	Instanz zum Laden der Datenbank stoppen	データベースを読み込むにはインスタンスを停止
+Studio	Студия	Studio	Studio	スタジオ
+Supports .dump, .tar, .backup	Поддерживаются .dump, .tar, .backup	Formats pris en charge : .dump, .tar et .backup	Unterstützt .dump, .tar und .backup	.dump、.tar、.backup に対応
+System	Как в системе	Système	System	システム設定に従う
+Table	Таблица	Tableau	Tabelle	テーブル
+Tags	Теги	Tags	Tags	タグ
+Terminal	Терминал	Terminal	Terminal	ターミナル
+Tools	Инструменты	Outils	Werkzeuge	ツール
+Try Neo4j Aura	Попробовать Neo4j Aura	Essayer Neo4j Aura	Neo4j Aura testen	Neo4j Aura を試す
+Unassigned	Не назначено	Non attribué	Nicht zugeordnet	未割り当て
+Upgrade	Обновить	Mettre à niveau	Aktualisieren	アップグレード
+Use suggested ports	Использовать предложенные порты	Utiliser les ports suggérés	Vorgeschlagene Ports verwenden	推奨ポートを使用
+Username	Имя пользователя	Nom d’utilisateur	Benutzername	ユーザー名
+Version	Версия	Version	Version	バージョン
+View all instances	Просмотреть все экземпляры	Voir toutes les instances	Alle Instanzen anzeigen	すべてのインスタンスを表示
+View and clone	Просмотреть и клонировать	Voir et cloner	Anzeigen und klonen	表示して複製
+You must allow overwriting to import a database.	Для импорта базы данных разрешите перезапись.	Autorisez l’écrasement pour importer une base.	Für den Datenbankimport muss das Überschreiben erlaubt sein.	インポートするには上書きを許可してください。
+File	Файл	Fichier	Datei	ファイル
+View	Вид	Affichage	Ansicht	表示
+Window	Окно	Fenêtre	Fenster	ウィンドウ
+About Neo4j Desktop	О Neo4j Desktop	À propos de Neo4j Desktop	Über Neo4j Desktop	Neo4j Desktop について
+Check for updates...	Проверить обновления…	Rechercher des mises à jour…	Nach Updates suchen…	更新を確認…
+New window	Новое окно	Nouvelle fenêtre	Neues Fenster	新しいウィンドウ
+Warn before quitting	Предупреждать перед выходом	Avertir avant de quitter	Vor Beenden warnen	終了前に確認する
+Quit Neo4j Desktop	Выйти из Neo4j Desktop	Quitter Neo4j Desktop	Neo4j Desktop beenden	Neo4j Desktop を終了
+Full Screen	Полноэкранный режим	Plein écran	Vollbild	フルスクリーン
+Close Terminal	Закрыть терминал	Fermer le terminal	Terminal schließen	ターミナルを閉じる
+Close Window	Закрыть окно	Fermer la fenêtre	Fenster schließen	ウィンドウを閉じる
+Clear Terminal	Очистить терминал	Effacer le terminal	Terminal leeren	ターミナルを消去
+Reset Terminal	Сбросить терминал	Réinitialiser le terminal	Terminal zurücksetzen	ターミナルをリセット
+Scroll to Previous Command	К предыдущей команде	Aller à la commande précédente	Zum vorherigen Befehl scrollen	前のコマンドまでスクロール
+Scroll to Next Command	К следующей команде	Aller à la commande suivante	Zum nächsten Befehl scrollen	次のコマンドまでスクロール
+Open Path in External Terminal	Открыть путь во внешнем терминале	Ouvrir le chemin dans un terminal externe	Pfad in externem Terminal öffnen	外部ターミナルでパスを開く
+Database Release Notes	Примечания к выпуску базы данных	Notes de version de la base de données	Versionshinweise zur Datenbank	データベースのリリースノート
+Developer center	Центр разработчиков	Centre des développeurs	Entwicklerzentrum	開発者センター
+Support	Поддержка	Assistance	Support	サポート
+Cut	Вырезать	Couper	Ausschneiden	切り取り
+Paste	Вставить	Coller	Einfügen	貼り付け
+Select All	Выбрать всё	Tout sélectionner	Alles auswählen	すべて選択
+Reset Zoom	Сбросить масштаб	Rétablir le zoom	Zoom zurücksetzen	ズームをリセット
+Zoom In	Увеличить	Agrandir	Vergrößern	拡大
+Zoom Out	Уменьшить	Réduire	Verkleinern	縮小
+Minimize	Свернуть	Réduire	Minimieren	最小化
