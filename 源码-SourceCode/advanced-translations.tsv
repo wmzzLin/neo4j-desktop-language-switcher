@@ -1,0 +1,184 @@
+More options	更多选项	Дополнительные параметры	Plus d’options	Weitere Optionen	その他のオプション
+Options	选项	Параметры	Options	Optionen	オプション
+Run	运行	Выполнить	Exécuter	Ausführen	実行
+Download	下载	Скачать	Télécharger	Herunterladen	ダウンロード
+Upload	上传	Загрузить	Téléverser	Hochladen	アップロード
+Install	安装	Установить	Installer	Installieren	インストール
+Uninstall	卸载	Удалить	Désinstaller	Deinstallieren	アンインストール
+Installed	已安装	Установлено	Installé	Installiert	インストール済み
+Restart	重启	Перезапустить	Redémarrer	Neu starten	再起動
+Refresh	刷新	Обновить	Actualiser	Aktualisieren	更新
+Search	搜索	Поиск	Rechercher	Suchen	検索
+Search...	搜索…	Поиск…	Rechercher…	Suchen…	検索…
+Advanced features	高级功能	Расширенные функции	Fonctions avancées	Erweiterte Funktionen	高度な機能
+General experience	常规体验	Общие настройки	Paramètres généraux	Allgemeine Einstellungen	一般設定
+Search timeout	搜索超时	Время ожидания поиска	Délai de recherche	Suchzeitlimit	検索タイムアウト
+Nodes query limit	查询节点数上限	Предел узлов в запросе	Limite de nœuds par requête	Knotenlimit pro Abfrage	クエリのノード数上限
+License	许可证	Лицензия	Licence	Lizenz	ライセンス
+License expired	许可证已过期	Лицензия истекла	Licence expirée	Lizenz abgelaufen	ライセンスの有効期限切れ
+License expiring	许可证即将过期	Срок лицензии истекает	Licence bientôt expirée	Lizenz läuft bald ab	ライセンスの有効期限が間近です
+Third-party licenses	第三方许可证	Сторонние лицензии	Licences tierces	Drittanbieterlizenzen	サードパーティライセンス
+Perspective	视角	Перспектива	Perspective	Perspektive	パースペクティブ
+Perspectives	视角	Перспективы	Perspectives	Perspektiven	パースペクティブ
+Manage Perspectives	管理视角	Управление перспективами	Gérer les perspectives	Perspektiven verwalten	パースペクティブを管理
+Search perspectives	搜索视角	Поиск перспектив	Rechercher des perspectives	Perspektiven suchen	パースペクティブを検索
+Perspective name	视角名称	Название перспективы	Nom de la perspective	Name der Perspektive	パースペクティブ名
+Generate Perspective	生成视角	Создать перспективу	Générer une perspective	Perspektive generieren	パースペクティブを生成
+Scene	场景	Сцена	Scène	Szene	シーン
+Scenes	场景	Сцены	Scènes	Szenen	シーン
+Scene name	场景名称	Название сцены	Nom de la scène	Name der Szene	シーン名
+Search the graph	搜索图谱	Поиск по графу	Rechercher dans le graphe	Graph durchsuchen	グラフを検索
+Layout	布局	Компоновка	Disposition	Layout	レイアウト
+Configure layout	配置布局	Настроить компоновку	Configurer la disposition	Layout konfigurieren	レイアウトを設定
+Select layout	选择布局	Выбрать компоновку	Choisir la disposition	Layout auswählen	レイアウトを選択
+Legend	图例	Легенда	Légende	Legende	凡例
+Styling	样式	Оформление	Style	Stil	スタイル
+Node	节点	Узел	Nœud	Knoten	ノード
+Nodes	节点	Узлы	Nœuds	Knoten	ノード
+Relationship	关系	Связь	Relation	Beziehung	リレーションシップ
+Relationships	关系	Связи	Relations	Beziehungen	リレーションシップ
+Relationship type	关系类型	Тип связи	Type de relation	Beziehungstyp	リレーションシップタイプ
+Relationship types	关系类型	Типы связей	Types de relations	Beziehungstypen	リレーションシップタイプ
+Property	属性	Свойство	Propriété	Eigenschaft	プロパティ
+Properties	属性	Свойства	Propriétés	Eigenschaften	プロパティ
+Property name	属性名称	Имя свойства	Nom de la propriété	Eigenschaftsname	プロパティ名
+Select property	选择属性	Выбрать свойство	Choisir une propriété	Eigenschaft auswählen	プロパティを選択
+Data type	数据类型	Тип данных	Type de données	Datentyp	データ型
+Add condition	添加条件	Добавить условие	Ajouter une condition	Bedingung hinzufügen	条件を追加
+Algorithm	算法	Алгоритм	Algorithme	Algorithmus	アルゴリズム
+Run algorithm	运行算法	Запустить алгоритм	Exécuter l’algorithme	Algorithmus ausführen	アルゴリズムを実行
+Add algorithm	添加算法	Добавить алгоритм	Ajouter un algorithme	Algorithmus hinzufügen	アルゴリズムを追加
+Add Filter	添加筛选器	Добавить фильтр	Ajouter un filtre	Filter hinzufügen	フィルターを追加
+Apply filter	应用筛选器	Применить фильтр	Appliquer le filtre	Filter anwenden	フィルターを適用
+Range	范围	Диапазон	Plage	Bereich	範囲
+Preview	预览	Предпросмотр	Aperçu	Vorschau	プレビュー
+View results	查看结果	Просмотреть результаты	Afficher les résultats	Ergebnisse anzeigen	結果を表示
+All results	全部结果	Все результаты	Tous les résultats	Alle Ergebnisse	すべての結果
+No results	无结果	Нет результатов	Aucun résultat	Keine Ergebnisse	結果なし
+No records returned	未返回记录	Записи не возвращены	Aucun enregistrement renvoyé	Keine Datensätze zurückgegeben	レコードが返されませんでした
+Results overview	结果概览	Обзор результатов	Vue d’ensemble des résultats	Ergebnisübersicht	結果の概要
+Summary	摘要	Сводка	Résumé	Zusammenfassung	概要
+Result	结果	Результат	Résultat	Ergebnis	結果
+Queries	查询	Запросы	Requêtes	Abfragen	クエリ
+Cypher query	Cypher 查询	Запрос Cypher	Requête Cypher	Cypher-Abfrage	Cypher クエリ
+Cypher reference	Cypher 参考	Справочник Cypher	Référence Cypher	Cypher-Referenz	Cypher リファレンス
+Cypher Reference	Cypher 参考	Справочник Cypher	Référence Cypher	Cypher-Referenz	Cypher リファレンス
+Run Query	运行查询	Выполнить запрос	Exécuter la requête	Abfrage ausführen	クエリを実行
+Cancel Query	取消查询	Отменить запрос	Annuler la requête	Abfrage abbrechen	クエリをキャンセル
+Re-run query	重新运行查询	Повторить запрос	Relancer la requête	Abfrage erneut ausführen	クエリを再実行
+Query fundamentals	查询基础	Основы запросов	Bases des requêtes	Abfragegrundlagen	クエリの基礎
+Format Cypher	格式化 Cypher	Форматировать Cypher	Formater le Cypher	Cypher formatieren	Cypher を整形
+Parameters	参数	Параметры	Paramètres	Parameter	パラメーター
+Add new parameter	添加参数	Добавить параметр	Ajouter un paramètre	Parameter hinzufügen	パラメーターを追加
+Search history	搜索历史记录	Поиск по истории	Rechercher dans l’historique	Verlauf durchsuchen	履歴を検索
+Search history...	搜索历史记录…	Поиск по истории…	Rechercher dans l’historique…	Verlauf durchsuchen…	履歴を検索…
+No query history	暂无查询历史	Нет истории запросов	Aucun historique de requêtes	Kein Abfrageverlauf	クエリ履歴がありません
+Download CSV	下载 CSV	Скачать CSV	Télécharger le CSV	CSV herunterladen	CSV をダウンロード
+Download JSON	下载 JSON	Скачать JSON	Télécharger le JSON	JSON herunterladen	JSON をダウンロード
+Download SVG	下载 SVG	Скачать SVG	Télécharger le SVG	SVG herunterladen	SVG をダウンロード
+Download PNG	下载 PNG	Скачать PNG	Télécharger le PNG	PNG herunterladen	PNG をダウンロード
+Copy CSV	复制 CSV	Копировать CSV	Copier le CSV	CSV kopieren	CSV をコピー
+Graph search	搜索图谱	Поиск по графу	Rechercher dans le graphe	Graph durchsuchen	グラフを検索
+Search graph...	搜索图谱…	Поиск по графу…	Rechercher dans le graphe…	Graph durchsuchen…	グラフを検索…
+Search table...	搜索表格…	Поиск по таблице…	Rechercher dans le tableau…	Tabelle durchsuchen…	表を検索…
+Database overview	数据库概览	Обзор базы данных	Vue d’ensemble de la base de données	Datenbankübersicht	データベースの概要
+Database information	数据库信息	Сведения о базе данных	Informations sur la base de données	Datenbankinformationen	データベース情報
+Database statistics	数据库统计	Статистика базы данных	Statistiques de la base de données	Datenbankstatistiken	データベース統計
+No instance connected	未连接实例	Нет подключения к экземпляру	Aucune instance connectée	Keine Instanz verbunden	インスタンスに未接続
+Connection established	连接已建立	Подключение установлено	Connexion établie	Verbindung hergestellt	接続が確立されました
+Connection failed	连接失败	Не удалось подключиться	Échec de la connexion	Verbindung fehlgeschlagen	接続に失敗しました
+No connection	无连接	Нет подключения	Aucune connexion	Keine Verbindung	接続なし
+Reconnect	重新连接	Подключиться снова	Reconnecter	Erneut verbinden	再接続
+Verify connection	验证连接	Проверить подключение	Vérifier la connexion	Verbindung prüfen	接続を確認
+Target database	目标数据库	Целевая база данных	Base de données cible	Zieldatenbank	対象データベース
+Select database	选择数据库	Выбрать базу данных	Choisir une base de données	Datenbank auswählen	データベースを選択
+Select instance	选择实例	Выбрать экземпляр	Choisir une instance	Instanz auswählen	インスタンスを選択
+Switch instance	切换实例	Переключить экземпляр	Changer d’instance	Instanz wechseln	インスタンスを切り替え
+Data sources	数据源	Источники данных	Sources de données	Datenquellen	データソース
+Select a data source	选择数据源	Выбрать источник данных	Choisir une source de données	Datenquelle auswählen	データソースを選択
+Connect to data source	连接数据源	Подключиться к источнику данных	Se connecter à la source de données	Mit Datenquelle verbinden	データソースに接続
+Generate model	生成模型	Создать модель	Générer un modèle	Modell generieren	モデルを生成
+Generate from schema	从架构生成	Создать из схемы	Générer à partir du schéma	Aus Schema generieren	スキーマから生成
+Define manually	手动定义	Задать вручную	Définir manuellement	Manuell definieren	手動で定義
+Run import	运行导入	Запустить импорт	Lancer l’importation	Import starten	インポートを実行
+Import results	导入结果	Результаты импорта	Résultats de l’importation	Importergebnisse	インポート結果
+Import completed successfully.	导入成功。	Импорт успешно завершён.	Importation terminée.	Import erfolgreich abgeschlossen.	インポートが完了しました。
+Run import failed	导入失败	Ошибка импорта	Échec de l’importation	Import fehlgeschlagen	インポートに失敗しました
+Constraints	约束	Ограничения	Contraintes	Einschränkungen	制約
+Indexes	索引	Индексы	Index	Indizes	インデックス
+Add index	添加索引	Добавить индекс	Ajouter un index	Index hinzufügen	インデックスを追加
+Index type	索引类型	Тип индекса	Type d’index	Indextyp	インデックスタイプ
+Vector settings	向量设置	Настройки вектора	Paramètres du vecteur	Vektoreinstellungen	ベクトル設定
+Similarity function	相似度函数	Функция сходства	Fonction de similarité	Ähnlichkeitsfunktion	類似度関数
+Failed to load dashboards	无法加载仪表板	Не удалось загрузить панели	Impossible de charger les tableaux de bord	Dashboards konnten nicht geladen werden	ダッシュボードを読み込めませんでした
+Filter dashboards	筛选仪表板	Фильтровать панели	Filtrer les tableaux de bord	Dashboards filtern	ダッシュボードを絞り込む
+Invalid JSON	无效的 JSON	Недопустимый JSON	JSON non valide	Ungültiges JSON	無効な JSON
+Text Color	文字颜色	Цвет текста	Couleur du texte	Textfarbe	文字色
+Title	标题	Заголовок	Titre	Titel	タイトル
+Insert title	插入标题	Вставить заголовок	Insérer un titre	Titel einfügen	タイトルを挿入
+Add table	添加表格	Добавить таблицу	Ajouter un tableau	Tabelle hinzufügen	表を追加
+Open help	打开帮助	Открыть справку	Ouvrir l’aide	Hilfe öffnen	ヘルプを開く
+Reset password	重置密码	Сбросить пароль	Réinitialiser le mot de passe	Passwort zurücksetzen	パスワードをリセット
+Reset instance password	重置实例密码	Сбросить пароль экземпляра	Réinitialiser le mot de passe de l’instance	Instanzpasswort zurücksetzen	インスタンスのパスワードをリセット
+New password	新密码	Новый пароль	Nouveau mot de passe	Neues Passwort	新しいパスワード
+Open logs	打开日志	Открыть журналы	Ouvrir les journaux	Protokolle öffnen	ログを開く
+Failed to reset password	密码重置失败	Не удалось сбросить пароль	Échec de la réinitialisation du mot de passe	Passwort konnte nicht zurückgesetzt werden	パスワードをリセットできませんでした
+Auth Log	身份验证日志	Журнал аутентификации	Journal d’authentification	Authentifizierungsprotokoll	認証ログ
+Self-Signed Certificates	自签名证书	Самоподписанные сертификаты	Certificats autosignés	Selbstsignierte Zertifikate	自己署名証明書
+Self-signed certificate	自签名证书	Самоподписанный сертификат	Certificat autosigné	Selbstsigniertes Zertifikat	自己署名証明書
+Trust certificate	信任证书	Доверять сертификату	Faire confiance au certificat	Zertifikat vertrauen	証明書を信頼する
+Reject certificate	拒绝证书	Отклонить сертификат	Refuser le certificat	Zertifikat ablehnen	証明書を拒否する
+Delete certificate	删除证书	Удалить сертификат	Supprimer le certificat	Zertifikat löschen	証明書を削除
+Fingerprint	指纹	Отпечаток	Empreinte	Fingerabdruck	フィンガープリント
+Serial Number	序列号	Серийный номер	Numéro de série	Seriennummer	シリアル番号
+Expires on	到期时间	Срок действия до	Date d’expiration	Ablaufdatum	有効期限
+Issued on	签发时间	Дата выдачи	Date d’émission	Ausstellungsdatum	発行日
+Common Name	通用名称	Общее имя	Nom commun	Allgemeiner Name	コモンネーム
+Proxy Configuration	代理配置	Настройка прокси	Configuration du proxy	Proxy-Konfiguration	プロキシ設定
+Create proxy	创建代理	Создать прокси	Créer un proxy	Proxy erstellen	プロキシを作成
+Edit proxy	编辑代理	Изменить прокси	Modifier le proxy	Proxy bearbeiten	プロキシを編集
+Delete proxy	删除代理	Удалить прокси	Supprimer le proxy	Proxy löschen	プロキシを削除
+Port must be a number	端口必须是数字	Порт должен быть числом	Le port doit être un nombre	Der Port muss eine Zahl sein	ポートは数値で指定してください
+Store instance passwords	保存实例密码	Хранить пароли экземпляров	Mémoriser les mots de passe des instances	Instanzpasswörter speichern	インスタンスのパスワードを保存
+Upgrade progress	升级进度	Ход обновления	Progression de la mise à niveau	Upgrade-Fortschritt	アップグレードの進行状況
+Upgrading	正在升级	Выполняется обновление	Mise à niveau en cours	Upgrade läuft	アップグレード中
+New version	新版本	Новая версия	Nouvelle version	Neue Version	新しいバージョン
+Current version	当前版本	Текущая версия	Version actuelle	Aktuelle Version	現在のバージョン
+Unsupported version	不受支持的版本	Неподдерживаемая версия	Version non prise en charge	Nicht unterstützte Version	サポート対象外のバージョン
+Supported upgrade paths	支持的升级路径	Поддерживаемые пути обновления	Chemins de mise à niveau pris en charge	Unterstützte Upgrade-Pfade	サポートされるアップグレードパス
+Select your interface theme.	选择界面主题。	Выберите тему оформления.	Choisissez le thème de l’interface.	Wählen Sie das Oberflächendesign.	インターフェースのテーマを選択してください。
+Update available to install	有更新可安装	Обновление готово к установке	Mise à jour prête à installer	Update kann installiert werden	インストール可能な更新があります
+Update available to download	有更新可下载	Обновление доступно для скачивания	Mise à jour disponible au téléchargement	Update zum Download verfügbar	ダウンロード可能な更新があります
+Install neo4j-cli	安装 neo4j-cli	Установить neo4j-cli	Installer neo4j-cli	neo4j-cli installieren	neo4j-cli をインストール
+Update neo4j-cli	更新 neo4j-cli	Обновить neo4j-cli	Mettre à jour neo4j-cli	neo4j-cli aktualisieren	neo4j-cli を更新
+Install skills	安装技能	Установить навыки	Installer les compétences	Skills installieren	スキルをインストール
+All skills	所有技能	Все навыки	Toutes les compétences	Alle Skills	すべてのスキル
+No skills found	未找到技能	Навыки не найдены	Aucune compétence trouvée	Keine Skills gefunden	スキルが見つかりません
+Neo4j CLI reference	Neo4j CLI 参考	Справочник Neo4j CLI	Référence de la CLI Neo4j	Neo4j-CLI-Referenz	Neo4j CLI リファレンス
+Add Aura API key	添加 Aura API 密钥	Добавить ключ Aura API	Ajouter une clé API Aura	Aura-API-Schlüssel hinzufügen	Aura API キーを追加
+Delete API key	删除 API 密钥	Удалить ключ API	Supprimer la clé API	API-Schlüssel löschen	API キーを削除
+Save Aura API key	保存 Aura API 密钥	Сохранить ключ Aura API	Enregistrer la clé API Aura	Aura-API-Schlüssel speichern	Aura API キーを保存
+Session expired	会话已过期	Сеанс истёк	Session expirée	Sitzung abgelaufen	セッションの有効期限切れ
+No local instances yet.	暂无本地实例。	Локальных экземпляров пока нет.	Aucune instance locale pour le moment.	Noch keine lokalen Instanzen.	ローカルインスタンスはまだありません。
+No remote connections yet.	暂无远程连接。	Удалённых подключений пока нет.	Aucune connexion distante pour le moment.	Noch keine Remote-Verbindungen.	リモート接続はまだありません。
+Open previous version	打开旧版	Открыть предыдущую версию	Ouvrir la version précédente	Vorherige Version öffnen	以前のバージョンを開く
+Starting instance...	正在启动实例…	Запуск экземпляра…	Démarrage de l’instance…	Instanz wird gestartet…	インスタンスを起動しています…
+Databases ({0})	数据库（{0}）	Базы данных ({0})	Bases de données ({0})	Datenbanken ({0})	データベース（{0}）
+Last updated: {0}	上次更新：{0}	Последнее обновление: {0}	Dernière mise à jour : {0}	Zuletzt aktualisiert: {0}	最終更新：{0}
+Version {0} is available.	版本 {0} 已发布。	Доступна версия {0}.	La version {0} est disponible.	Version {0} ist verfügbar.	バージョン {0} を利用できます。
+Upgrade {0}	升级 {0}	Обновить {0}	Mettre à niveau {0}	{0} aktualisieren	{0} をアップグレード
+Delete {0}	删除 {0}	Удалить {0}	Supprimer {0}	{0} löschen	{0} を削除
+Select {0}	选择 {0}	Выбрать {0}	Sélectionner {0}	{0} auswählen	{0} を選択
+Select database {0}	选择数据库 {0}	Выбрать базу данных {0}	Sélectionner la base de données {0}	Datenbank {0} auswählen	データベース {0} を選択
+Select connection {0}	选择连接 {0}	Выбрать подключение {0}	Sélectionner la connexion {0}	Verbindung {0} auswählen	接続 {0} を選択
+Select instance {0}	选择实例 {0}	Выбрать экземпляр {0}	Sélectionner l’instance {0}	Instanz {0} auswählen	インスタンス {0} を選択
+More information here.	在此查看更多信息。	Подробнее здесь.	Plus d’informations ici.	Weitere Informationen hier.	詳細はこちら。
+Developer	开发者	Разработчик	Développeur	Entwickler	開発者
+Reload	重新加载	Перезагрузить	Recharger	Neu laden	再読み込み
+Developer Tools	开发者工具	Инструменты разработчика	Outils de développement	Entwicklertools	開発者ツール
+View main log	查看主进程日志	Открыть журнал главного процесса	Afficher le journal du processus principal	Protokoll des Hauptprozesses anzeigen	メインプロセスのログを表示
+Open logs directory	打开日志目录	Открыть папку журналов	Ouvrir le dossier des journaux	Protokollordner öffnen	ログフォルダーを開く
+Toggle debug recording	开启或停止调试记录	Включить или выключить запись отладки	Activer ou désactiver l’enregistrement de débogage	Debug-Aufzeichnung umschalten	デバッグ記録を切り替える
+Downloading update...	正在下载更新…	Загрузка обновления…	Téléchargement de la mise à jour…	Update wird heruntergeladen…	更新をダウンロードしています…
+Restart and install update	重启并安装更新	Перезапустить и установить обновление	Redémarrer et installer la mise à jour	Neu starten und Update installieren	再起動して更新をインストール
+Download update	下载更新	Скачать обновление	Télécharger la mise à jour	Update herunterladen	更新をダウンロード

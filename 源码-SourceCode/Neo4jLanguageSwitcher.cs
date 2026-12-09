@@ -1,11 +1,16 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Compression;
+using System.Reflection;
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Json;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+
+[assembly: AssemblyTitle("Neo4j Desktop Language Switcher")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
 
 internal static class Program
 {
@@ -14,7 +19,74 @@ internal static class Program
     {
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
-        Application.Run(new LanguageSwitcher());
+        try { Application.Run(new LanguageSwitcher()); }
+        finally { PackageContent.CleanUp(); }
+    }
+}
+
+internal static class PackageContent
+{
+    private static readonly object Sync = new object();
+    private static readonly string[] Files =
+    {
+        "Switch-Neo4jDesktopLanguage.ps1", "LanguagePatches.json",
+        "patches/Chinese.patch", "patches/Russian.patch", "patches/French.patch",
+        "patches/German.patch", "patches/Japanese.patch"
+    };
+    private static string directory;
+
+    public static string GetDirectory()
+    {
+        lock (Sync)
+        {
+            if (directory != null) return directory;
+            var temp = Path.Combine(Path.GetTempPath(), "Neo4jLanguageSwitcher-" + Guid.NewGuid().ToString("N"));
+            using (var stream = typeof(PackageContent).Assembly.GetManifestResourceStream("LanguageAssets.zip"))
+            {
+                if (stream == null)
+                    throw new FileNotFoundException("Embedded language package is missing.");
+                Directory.CreateDirectory(Path.Combine(temp, "patches"));
+                try
+                {
+                    using (var zip = new ZipArchive(stream, ZipArchiveMode.Read))
+                    {
+                        foreach (var file in Files)
+                        {
+                            var entry = zip.GetEntry(file) ?? zip.GetEntry(file.Replace('/', '\\'));
+                            if (entry == null)
+                                throw new InvalidDataException("Missing embedded file: " + file);
+                            using (var input = entry.Open())
+                            using (var output = new FileStream(Path.Combine(temp, file), FileMode.CreateNew))
+                                input.CopyTo(output);
+                        }
+                    }
+                    directory = temp;
+                }
+                catch
+                {
+                    Delete(temp);
+                    throw;
+                }
+            }
+            return directory;
+        }
+    }
+
+    public static void CleanUp()
+    {
+        lock (Sync)
+        {
+            if (directory == null) return;
+            Delete(directory);
+            directory = null;
+        }
+    }
+
+    private static void Delete(string temp)
+    {
+        try { Directory.Delete(temp, true); }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
     }
 }
 
@@ -23,6 +95,7 @@ internal sealed class Installation
 {
     [DataMember] public string InstallDir { get; set; }
     [DataMember] public string Language { get; set; }
+    [DataMember] public bool IsLegacy { get; set; }
     [DataMember] public bool EnglishBackupExists { get; set; }
 
 }
@@ -44,7 +117,7 @@ internal static class PatchScript
 
     private static string Run(string mode, string installDir)
     {
-        var baseDir = AppDomain.CurrentDomain.BaseDirectory;
+        var baseDir = PackageContent.GetDirectory();
         var script = Path.Combine(baseDir, "Switch-Neo4jDesktopLanguage.ps1");
         if (!File.Exists(script))
             throw new FileNotFoundException("Language switch script is missing.", script);

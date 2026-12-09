@@ -1,0 +1,594 @@
+Queries you run will appear here	运行过的查询会显示在此处
+No matching entries	没有匹配的记录
+View previously run queries	查看以前运行的查询
+Generate with AI	使用 AI 生成
+Prompt suggestions	提示词建议
+Reject	拒绝
+Accept	接受
+Regenerate	重新生成
+Generate Cypher query	生成 Cypher 查询
+Initializing...	正在初始化…
+Failed to generate suggestions.	无法生成建议。
+No suggestions available.	暂无建议。
+Refresh suggestions	刷新建议
+Failed to generate query	无法生成查询
+The schema is too large to analyze, the generated query was generated without schema context.	架构过大，无法分析。本次生成的查询未使用架构上下文。
+Aura Organizations	Aura 组织
+Search organizations	搜索组织
+Search instances	搜索实例
+Add as a connection	添加为连接
+Added — Unassigned	已添加到未分配项
+Search projects	搜索项目
+Showing {0}.	正在显示 {0}。
+No search results for "{0}".	没有找到“{0}”的搜索结果。
+Please refresh the page or contact support if the issue persists.	请刷新页面。如果问题持续存在，请联系支持团队。
+Plan has no pages.	布局方案中没有页面。
+Page "{0}" has an overlap: row y={1} h={2} starts inside the previous row (expected y>={3}). Adjust y values so rows are consecutive.	页面“{0}”中的行重叠：y={1}、h={2} 与上一行重叠（应为 y≥{3}）。请调整 y 坐标，使各行依次排列。
+Page "{0}" has a gap: expected next row at y={1} but found y={2}. Move widgets up to remove empty grid rows.	页面“{0}”中有空行：下一行应位于 y={1}，实际位于 y={2}。请上移组件以移除空行。
+Move {0} to a new position	将 {0} 移到新位置
+Zoned datetime	带时区的日期时间
+Local datetime	本地日期时间
+String	字符串
+List	列表
+Integer	整数
+Float	浮点数
+Duration	时长
+Date	日期
+Boolean	布尔值
+Customize Color	自定义颜色
+Geospatial property for {0}	{0} 的地理空间属性
+Action list	操作列表
+Action error	操作错误
+You added your first card!	已添加第一张卡片！
+Great!	操作成功！
+Unknown error	未知错误
+Aborted	已中止
+An unknown error occurred	发生未知错误
+Warn before quitting when there is an instance running.	退出时若仍有实例运行，先显示提醒。
+Passwords are stored locally using your operating system's secure storage.	密码存放在操作系统提供的本地安全存储中。
+Once disabled, all passwords will be deleted.	关闭后，所有已保存的密码都会删除。
+Version {0} of Neo4j Desktop is available and will be installed at the next launch.	Neo4j Desktop 版本 {0} 已就绪，将在下次启动时安装。
+Version {0} of Neo4j Desktop is available for download.	Neo4j Desktop 版本 {0} 已可下载。
+Version {0} is available. You currently have {1}.	版本 {0} 已发布。当前使用的是 {1}。
+Made by Neo4j, Inc.	由 Neo4j, Inc. 开发
+Version	版本
+Test	测试
+Third-party licenses overview	第三方许可证概览
+Open the local cache of downloaded Neo4j DBMS versions.	打开已下载 Neo4j DBMS 版本的本地缓存。
+Open the local cache of Java runtime environments.	打开 Java 运行环境的本地缓存。
+Importing…	正在导入…
+Import a Neo4j offline resources archive (.tar.gz) containing Java and a Neo4j DBMS version.	导入包含 Java 和一个 Neo4j DBMS 版本的离线资源压缩包（.tar.gz）。
+Self-Signed Certificates accepted for connections.	连接时接受的自签名证书。
+Connect your Neo4j Aura account to work with your cloud instances and resources.	连接 Neo4j Aura 账号以操作云端实例和资源。
+To get started, create Aura API client credentials in the Aura console	请先在 Aura 控制台创建 Aura API 客户端凭据
+Aura API key	Aura API 密钥
+Delete Aura API key	删除 Aura API 密钥
+Copy Client ID to clipboard	将客户端 ID 复制到剪贴板
+Add tags to filter resources across projects. Edit or delete tags from the filter button.	添加标签以跨项目筛选资源。可通过筛选按钮编辑或删除标签。
+Use tags to filter	使用标签筛选
+Local instances and remote connections are now on a single page. Filter by local, remote or your own tags. Edit or delete tags from here.	本地实例和远程连接现可在同一页面查看。可按本地、远程或自定义标签筛选，也可在此编辑或删除标签。
+Projects keep related Neo4j instances and resources together, so your work is easier to navigate.	项目可归集相关 Neo4j 实例和资源，方便查找。
+Use projects to group	使用项目分组
+Set up your coding agent	设置编程代理
+Terminal with context	带上下文的终端
+Terminal with neo4j-cli	集成 neo4j-cli 的终端
+Run neo4j-admin commands or use neo4j-cli with your instance context and credentials stored in Neo4j Desktop.	使用 Neo4j Desktop 中保存的实例上下文和凭据运行 neo4j-admin 命令或使用 neo4j-cli。
+Resize terminal	调整终端大小
+Terminal drawer	终端抽屉
+Reset the terminal to get neo4j-cli autocomplete and the full experience	重置终端以启用 neo4j-cli 自动补全和完整功能
+Reset terminal	重置终端
+Terminal debugger	终端调试器
+Loading skills…	正在加载技能…
+Installing neo4j-cli…	正在安装 neo4j-cli…
+Select a project first	请先选择项目
+Embedded skill	内置技能
+Catalog skill	目录技能
+No projects found	未找到项目
+Install neo4j-cli update	安装 neo4j-cli 更新
+Open path in external terminal	在外部终端打开路径
+Scroll to next command	滚动到下一条命令
+Scroll to previous command	滚动到上一条命令
+Reload the shell session from scratch	重新创建终端会话
+Clear terminal	清空终端
+Connect to Aura API	连接 Aura API
+Download and install the Neo4j CLI	下载并安装 Neo4j CLI
+The terminal requires a connection to the Neo4j Desktop API. Launch this page from Neo4j Desktop.	终端需要连接 Neo4j Desktop API。请从 Neo4j Desktop 打开此页面。
+Connecting to shell…	正在连接终端…
+Confirming pastes the command into the terminal; press Enter to run it:	确认后会将命令粘贴到终端。按 Enter 运行：
+View license terms	查看许可条款
+Create tag	创建标签
+Save changes	保存更改
+Select a tag to rename it, change its color, or delete it.	选择标签以重命名、更改颜色或删除它。
+Tag name	标签名称
+Aura Client Secret	Aura 客户端密钥
+Aura Client ID	Aura 客户端 ID
+API Error	API 错误
+Describe configuration item	配置项说明
+Supports: .txt files	支持 .txt 文件
+PAC file	PAC 文件
+Remote PAC file	远程 PAC 文件
+HTTP, local or remote PAC file. If no proxy is set, the system proxy will be used if available.	支持 HTTP、PAC 本地文件或远程文件。未设置代理时，若系统代理可用则使用系统代理。
+You don't have permission to perform this action.	你没有执行此操作的权限。
+How to configure SSL	如何配置 SSL
+Aura tools require a secure connection to non-localhost instances. Enable TLS for Bolt or HTTPS in your self-managed instance configuration; otherwise, your browser may block or warn the connection is insecure.	Aura 工具要求以安全连接访问非 localhost 实例。请在自管理实例配置中为 Bolt 启用 TLS，或启用 HTTPS，否则浏览器可能阻止连接或发出安全警告。
+Error adding instances	添加实例时出错
+Successfully added remote connections for:	已成功为以下实例添加远程连接：
+Other projects	其他项目
+This action is irreversible. The project will be deleted; its instances and connections will not be removed and will move to Unassigned.	此操作无法撤销。项目将被删除，其实例和连接将移至未分配项。
+An instance or connection can belong to multiple projects. Selecting one adds it here without removing it from its other projects.	实例或连接可以属于多个项目。选中后会将其加入此项目，并保留其原有项目归属。
+This version of Neo4j Desktop is compatible with Neo4j 5.1.0 or higher. {0} detected. You can upgrade {1} in the previous version of Neo4j Desktop.	此 Neo4j Desktop 版本支持 Neo4j 5.1.0 或更高版本。检测到 {0}。可在旧版 Neo4j Desktop 中升级 {1}。
+You have Neo4j instances created with an older version of Neo4j.	有使用较旧版本 Neo4j 创建的实例。
+Select instances that you wish to clone to the current version of Neo4j Desktop.	选择要克隆至当前 Neo4j Desktop 版本的实例。
+Select all compatible instances	选择所有兼容实例
+Start "{0}"	启动“{0}”
+Start "{0}"?	是否启动“{0}”？
+The instance {0} is currently running and will be stopped.	实例 {0} 正在运行，将被停止。
+The instances {0} are currently running and will be stopped.	实例 {0} 正在运行，这些实例将被停止。
+Do you want to continue starting this instance?	是否继续启动此实例？
+Open Aura console	打开 Aura 控制台
+Report an issue	报告问题
+The instance needs to be running in order to connect to it in Neo4j Aura Console. Start the instance if you wish to proceed.	实例必须处于运行状态才能在 Neo4j Aura 控制台连接它。若要继续，请先启动实例。
+Unmute	取消静音
+Mute	静音
+Pause	暂停
+Play	播放
+Deleting	正在删除
+Type the name of the {0} below to confirm	在下方输入{0}的名称以确认
+This action is irreversible. Your {0} will be deleted.	此操作无法撤销。将删除你的{0}。
+There are no instances to configure yet.	暂无可配置的实例。
+View and edit the main connector ports for every instance in one place.	在此集中查看和编辑各实例的主要连接器端口。
+Update ports & start	更新端口并启动
+Stop running & start	停止当前实例并启动
+You can also configure the ports manually.	也可手动配置端口。
+The {0} connector is configured to use port {1}, but that port is already used by {2}	{0} 连接器配置使用端口 {1}，但该端口已被 {2} 占用
+This action creates a copy of the selected instance.	此操作会创建所选实例的副本。
+Select databases to export .dump files	选择要导出为 .dump 文件的数据库
+Select a destination for the exported dumps	选择导出转储的保存位置
+Clear field	清空字段
+Create a dump file to upload	创建待上传的转储文件
+Cannot select a target database	无法选择目标数据库
+Add to Remote connections page	添加到远程连接页面
+Existing connection	现有连接
+Cannot select target database	无法选择目标数据库
+Refreshing Neo4j Aura connections...	正在刷新 Neo4j Aura 连接…
+No Neo4j Aura connections found	未找到 Neo4j Aura 连接
+Something went wrong while loading Aura organizations	加载 Aura 组织时出错
+No instances found - create an instance in Aura Console	未找到实例。请在 Aura 控制台创建实例
+Project loading	正在加载项目
+Creating	正在创建
+Unable to load versions, check your internet connection	无法加载版本，请检查网络连接
+Select a file	选择文件
+Organization Units	组织单位
+Organizations	组织
+Locality	地区
+Country	国家或地区
+Internal settings	内部设置
+Session expired due to inactivity. Restart the application to continue using Neo4j Desktop.	会话因长时间未操作而过期。请重新启动应用以继续使用 Neo4j Desktop。
+Unable to connect to Neo4j Desktop API	无法连接 Neo4j Desktop API
+You are offline. Some features may not work as expected.	当前处于离线状态，部分功能可能无法正常使用。
+Workspace navigation	工作区导航
+Main side navigation	主侧栏导航
+Welcome to Neo4j Desktop!	欢迎使用 Neo4j Desktop！
+You have Neo4j instances created with an older version of Neo4j Desktop. Would you like to clone them to the current version of Neo4j Desktop?	有使用旧版 Neo4j Desktop 创建的实例。是否将它们克隆到当前版本？
+Detected Neo4j instances from an older Neo4j Desktop installation	检测到旧版 Neo4j Desktop 中的实例
+Created	创建时间
+Deploy to Aura	部署到 Aura
+Deployment already in progress	部署已在进行中
+Requires Aura account and instance	需要 Aura 账号和实例
+Connection menu	连接菜单
+Refreshing…	正在刷新…
+Create tag "{0}"	创建标签“{0}”
+Pick a color for "{0}"	为“{0}”选取颜色
+Instance card for {0}	{0} 的实例卡片
+Instance is {0}	实例状态：{0}
+File path:	文件路径：
+Something went wrong when loading data into the database.	将数据加载到数据库时出错。
+Something went wrong when loading data into the database. See the error below for more details.	将数据加载到数据库时出错。详情见下方错误信息。
+Review	检查
+Refreshing databases...	正在刷新数据库…
+No selectable databases found	未找到可选数据库
+Start and stop instance to refresh database list	启动再停止实例以刷新数据库列表
+Select all databases	选择所有数据库
+Error event ID:	错误事件 ID：
+Refresh required	需要刷新
+Loading plugin actions	正在加载插件操作
+Reset password progress	密码重置进度
+The instance password can only be reset when there are no instances running. Stop the running instance if you wish to proceed with the password reset.	仅在没有实例运行时才能重置实例密码。若要继续，请先停止正在运行的实例。
+Something went wrong while resetting the instance password, check the logs for more details	重置实例密码时出错，请查看日志了解详情
+The instance can only be upgraded when it is stopped. Stop the instance if you wish to proceed with the upgrade.	实例停止后才能升级。若要继续，请先停止实例。
+The fleet manager plugin enables you to connect and monitor your deployment in the cloud through Neo4j Aura, unlocking metrics, topology views, easier tool connectivity, and more.	Fleet Manager 插件可通过 Neo4j Aura 连接并监控部署，提供指标、拓扑视图和工具连接等功能。
+Neo4j's GenAI plugin provides functions and procedures to interact with external AI providers through Cypher, such as for creating vector embeddings and generating text.	Neo4j GenAI 插件提供函数和过程，用于通过 Cypher 调用外部 AI 服务，例如创建向量嵌入或生成文本。
+The APOC library consists of many (about 450) procedures and functions to help with many different tasks in areas like collections manipulation, graph algorithms, and data conversion.	APOC 库提供约 450 个过程和函数，可用于集合处理、图算法和数据转换等任务。
+Toggle advanced features settings	展开或收起高级功能设置
+Toggle general experience settings	展开或收起常规体验设置
+Toggle search settings	展开或收起搜索设置
+Server plugin version:	服务端插件版本：
+Case-insensitive search and suggestions	搜索和建议不区分大小写
+Search timeout (in seconds) ({0}-{1})	搜索超时秒数（{0}–{1}）
+Nodes query limit ({0}-{1})	查询节点数上限（{0}–{1}）
+Property shown on hover	悬停时显示属性
+Search results highlight	高亮搜索结果
+Export as .json	导出为 .json
+All perspectives	所有视角
+Write transactions	写入事务
+Loading scene...	正在加载场景…
+Switch user	切换用户
+Perspectives not assigned	未分配视角
+Find perspective	查找视角
+Blank Perspective	空白视角
+Quick scan	快速扫描
+Complete scan	完整扫描
+This action is permanent and cannot be undone.	此操作无法撤销。
+Delete perspective "{0}"?	是否删除视角“{0}”？
+Delete...	删除…
+Export...	导出…
+Share...	分享…
+Rename	重命名
+Owned by {0}	所有者：{0}
+Refreshing data...	正在刷新数据…
+Take a tour	查看导览
+Explore your graph	探索图谱
+No data found in the connected instance.	已连接的实例中没有数据。
+You can add data using Query or Import.	可通过查询或导入添加数据。
+Add categories	添加类别
+Go to Import	前往导入
+Go to Query	前往查询
+Connection failed. Trying to reconnect...	连接失败，正在尝试重新连接…
+Advanced Expansion	高级展开
+Close layout settings	关闭布局设置
+There are no configurable settings for this layout.	此布局没有可配置项。
+Bottom to top	从下到上
+Top to bottom	从上到下
+Right to left	从右到左
+Left to right	从左到右
+Cluster by property	按属性聚类
+Category	类别
+Advanced clustering	高级聚类
+Visual overlay	可视化叠加层
+Select playback speed	选择播放速度
+Keep Scene & close	保留场景并关闭
+Range picker	范围选择器
+Add range	添加范围
+Enter value	输入值
+Select operator	选择运算符
+Delete condition	删除条件
+Search for graph pattern	搜索图模式
+Full-text search	全文搜索
+Full-text search unavailable, no index present	没有全文索引，无法使用全文搜索
+Add to Scene	添加到场景
+Search results:	搜索结果：
+Select all	全选
+Graph styling has moved!	图谱样式入口已移动！
+Legend panel	图例面板
+Styling panel	样式面板
+Scene mode	场景模式
+Viewing scene	查看场景
+No changes to the Scene will be saved.	场景更改不会保存。
+Changes to the Scene are saved.	场景更改会保存。
+Duplicate Scene	复制场景
+Shared Scenes	共享场景
+My Scenes	我的场景
+Shared with me	与我共享
+Close scenes panel	关闭场景面板
+Refresh scenes	刷新场景
+Delete Scene?	是否删除场景？
+Add Scene	添加场景
+Edit style	编辑样式
+Edit style for {0}	编辑 {0} 的样式
+Add rule-based styling	添加基于规则的样式
+Unique values	唯一值
+Apply color	应用颜色
+Apply text	应用文本
+Apply size	应用大小
+Show on hover	悬停时显示
+Apply styling to the Perspective	将样式应用到视角
+No analytics session running	分析会话尚未运行
+Starting analytics session	正在启动分析会话
+Analytics session running	分析会话正在运行
+Algorithm failed	算法执行失败
+Create projection on the entire graph	为全图创建投影
+Run algorithm & write to graph	运行算法并写入图谱
+Checking job status…	正在检查任务状态…
+Disable filter	停用筛选器
+Enable filter	启用筛选器
+Search property values	搜索属性值
+Load more	加载更多
+Refresh Perspective	刷新视角
+Quick refresh	快速刷新
+Complete refresh	完整刷新
+Sync perspective	同步视角
+Add role	添加角色
+Write transaction	写入事务
+Search phrase	搜索短语
+Cypher query can not be empty.	Cypher 查询不能为空。
+Add Scene action	添加场景操作
+Perspective history	视角历史记录
+Perspective designer	视角设计器
+Hide uncategorized nodes	隐藏未分类节点
+Add category	添加类别
+Labels	标签
+Export visualisation	导出可视化结果
+Export SVG	导出 SVG
+Export PNG	导出 PNG
+Export CSV	导出 CSV
+Share Scene	共享场景
+Select database roles	选择数据库角色
+Shortest Path	最短路径
+Fit to selection	缩放至所选内容
+Clear Scene	清空场景
+Confirm edits	确认编辑
+Find nodes and relationships	查找节点和关系
+No relationships found	未找到关系
+Loading relationships	正在加载关系
+Loading nodes	正在加载节点
+All properties	所有属性
+Back to Perspectives	返回视角
+Perspectives and Scenes migration	迁移视角和场景
+Confirm migration	确认迁移
+Migrate Scenes	迁移场景
+Migration complete.	迁移完成。
+Migration finished with errors.	迁移结束，但有错误。
+Migration aborted.	迁移已中止。
+Failed to load plugin perspectives.	无法加载插件中的视角。
+Migrate selected	迁移所选项
+Change ownership	更改所有者
+New owner	新所有者
+Connect to an instance to start exploring your data.	连接实例后即可探索数据。
+Remove frame	移除结果框
+Share your feedback	分享反馈
+Manage saved queries	管理已保存的查询
+Transactions	事务
+Page Cache	页面缓存
+Store Size	存储大小
+ID Allocation	ID 分配
+Auto-refresh	自动刷新
+Database has no styling	此数据库没有配置样式
+Download GraSS styles	下载 GraSS 样式
+Upload GraSS styles	上传 GraSS 样式
+Reset styles to default	恢复默认样式
+Auto-committing transactions	自动提交事务
+Error message:	错误消息：
+Error name:	错误名称：
+Toggle error details	展开或收起错误详情
+Unexpected error in frame	结果框发生意外错误
+Run query to show results	运行查询后显示结果
+Search statements	搜索语句
+Collapse statement	收起语句
+Expand statement	展开语句
+Collapse all statements	收起所有语句
+Expand all statements	展开所有语句
+Canceled	已取消
+Pending	待处理
+Zoom to fit	缩放到合适大小
+Zoom out	缩小
+Zoom in	放大
+Show all relationships	显示所有关系
+Explore graph	探索图谱
+Toggle frame editor	显示或隐藏结果框编辑器
+Save and open in tab	保存并在标签页打开
+Enlarge frame	放大结果框
+Minimize frame	最小化结果框
+Change layout	更改布局
+Interactive table view	交互式表格视图
+Results on right	结果显示在右侧
+Results on bottom	结果显示在下方
+Connect to an instance to start querying your data.	连接实例后即可查询数据。
+Server address	服务器地址
+Server version	服务器版本
+Graph chip view	图谱标签视图
+Formatted text view	格式化文本视图
+Simple text view	纯文本视图
+Copy plan text	复制执行计划文本
+Diagram view	图表视图
+Text view	文本视图
+Edit settings	编辑设置
+Status code	状态码
+Add new tab	新建标签页
+Stream	查询流
+Query tabs	查询标签页
+Open Sidebar	打开侧栏
+Collapse Sidebar	收起侧栏
+Close All	全部关闭
+Close Others	关闭其他标签页
+Close tab	关闭标签页
+Rename tab {0}	重命名标签页 {0}
+Could not load database information	无法加载数据库信息
+Show errors and warnings in the query editor	在查询编辑器中显示错误和警告
+Access mode	访问模式
+Editor	编辑器
+Local storage	本地存储
+Automatically connect result nodes	自动连接结果节点
+History limit	历史记录上限
+Record limit	记录数上限
+Visualization node limit	可视化节点上限
+Performance	性能
+Neo4j Browser license	Neo4j Browser 许可证
+The license could not be loaded.	无法加载许可证。
+Replace saved Cypher?	是否替换已保存的 Cypher？
+Couldn't import file	无法导入文件
+Download all	下载全部
+Create new folder	新建文件夹
+No shared queries	没有共享的查询
+No personal queries	没有个人查询
+Folder name	文件夹名称
+Saved Cypher name	已保存的 Cypher 名称
+Delete folder	删除文件夹
+Are you sure you want to delete '{0}'?	确定要删除“{0}”吗？
+This action can't be undone	此操作无法撤销
+Run in stream	在查询流中运行
+Open in tab	在标签页中打开
+Create new query	创建查询
+No queries	没有查询
+Something went wrong	操作出错
+Table of parameters	参数表
+No parameters added	尚未添加参数
+Duplicate parameter name	参数名称重复
+Empty parameter name	参数名称为空
+Delete parameter {0}	删除参数 {0}
+Delete parameter	删除参数
+Evaluate parameter	求值参数
+Select parameter type	选择参数类型
+No history to view	没有历史记录
+Copy Cypher to clipboard	将 Cypher 复制到剪贴板
+Download history	下载历史记录
+Delete selected entries	删除所选记录
+Terminated	已终止
+Refresh database information	刷新数据库信息
+Property keys	属性键
+Run as read	以只读方式运行
+Exit full screen	退出全屏
+Enter full screen	进入全屏
+Warning	警告
+Select your model starting point	选择建模方式
+Generating graph model and data mapping...	正在生成图模型和数据映射…
+Add node label	添加节点标签
+Start sketching a model	开始绘制模型
+Show results	显示结果
+Preview selected	预览所选项
+Preview all	全部预览
+Total time:	总耗时：
+An error occurred during import: {0}	导入时出错：{0}
+Run import error	执行导入时出错
+Run import completed	导入完成
+Import stopped on request.	已按要求停止导入。
+Run import cancelled	导入已取消
+Error:	错误：
+Not imported	未导入
+Partially imported	部分导入
+Successfully imported	导入成功
+Errors during import	导入期间出错
+Exporting {0}%	正在导出 {0}%
+Visualise Neo4j schema	可视化 Neo4j 架构
+Generate Cypher script...	生成 Cypher 脚本…
+Download model (with data)	下载模型及数据
+Download model	下载模型
+Open model (with data)	打开模型及数据
+Open model	打开模型
+Data model errors	数据模型错误
+Copy Cypher script to clipboard	将 Cypher 脚本复制到剪贴板
+Cypher script	Cypher 脚本
+Merge nodes with same labels and properties	合并标签和属性相同的节点
+Merge nodes with same labels	合并标签相同的节点
+Split nodes	拆分节点
+Copy ID: {0}	复制 ID：{0}
+Transform to graph	转换为图谱
+Inaccessible files	无法访问的文件
+Stop import ({0}%)	停止导入（{0}%）
+Set delimiters	设置分隔符
+Vector delimiter	向量分隔符
+Array delimiter	数组分隔符
+Files disconnected	文件连接已断开
+No data sources are available	暂无可用数据源
+Failed to load data source	无法加载数据源
+Refresh table schemas	刷新表结构
+Problem loading the zip	加载压缩包时出错
+No file access	无法访问文件
+Please fix the errors and try again.	请修正错误后重试。
+Your data model has errors	数据模型存在错误
+No data source found	未找到数据源
+No files found	未找到文件
+Failed to create model	无法创建模型
+Connect and create model	连接并创建模型
+Overwrite	覆盖
+Overwrite existing model?	是否覆盖现有模型？
+Create graph model	创建图模型
+Open graph model	打开图模型
+No graph data available.	暂无图数据。
+Visualization	可视化
+Graph Viewer	图谱查看器
+Privacy Policy	隐私政策
+Theme	主题
+No personal information is captured or shared.	不会收集或共享个人信息。
+Send anonymous usage statistics	发送匿名使用统计
+Send anonymous crash reports	发送匿名崩溃报告
+General and privacy settings	常规和隐私设置
+High values may degrade performance.	较大的值可能降低性能。
+Refresh page	刷新页面
+Copy cell content to the clipboard	将单元格内容复制到剪贴板
+Change password	更改密码
+New password confirmation	确认新密码
+Existing password	现有密码
+Failed to change the password	更改密码失败
+Password expired	密码已过期
+Password changed	密码已更改
+Change database user password	更改数据库用户密码
+Single sign-on	单点登录
+Loading databases	正在加载数据库
+Loading instances	正在加载实例
+Select database...	选择数据库…
+Select instance...	选择实例…
+Remove table {0}	移除表 {0}
+Reverse direction	反转方向
+Reverse relationship direction	反转关系方向
+Add relationship type	添加关系类型
+Auto layout	自动布局
+Rearrange nodes	重新排列节点
+Don't show again	不再显示
+Node ID mapping	节点 ID 映射
+ID column from the data source	数据源的 ID 列
+ID column	ID 列
+ID property on the node	节点的 ID 属性
+ID property	ID 属性
+Delete selected properties	删除所选属性
+Properties table	属性表
+Add property	添加属性
+Community Edition limitation	社区版功能限制
+Invalid constraints	无效约束
+Add composite constraint	添加复合约束
+Cardinality	基数
+Property existence constraint	属性存在约束
+Uniqueness constraint	唯一性约束
+Key constraint	键约束
+No constraints created	尚未创建约束
+Regular expressions	正则表达式
+Copy constraint name	复制约束名称
+Potential constraint conflict	可能存在约束冲突
+Duplicate properties	重复的属性
+Delete selected indexes	删除所选索引
+No indexes created	尚未创建索引
+Copy index name	复制索引名称
+Index name	索引名称
+Configurations	配置
+Quantization	量化
+Set the dimension on the property	设置该属性的维度
+Euclidean	欧氏距离
+Cosine	余弦相似度
+Create import model	创建导入模型
+New graph model	新建图模型
+Credentials	凭据
+Data source name	数据源名称
+Rename data source	重命名数据源
+Data source details	数据源详情
+No data model	没有数据模型
+Node details	节点详情
+Relationship details	关系详情
+Copy all properties to clipboard	将所有属性复制到剪贴板
+Copy key and value	复制键和值
+Connection method	连接方式
+Connection alias	连接别名
+No SSO providers found	未找到单点登录提供方
+Use secure protocol	使用安全协议
+Browser will block this connection	浏览器将阻止此连接
+How to fix	解决方法
+Possible cause	可能的原因
+Possible causes	可能的原因
+Export connection logs	导出连接日志
+Change DB user password	更改数据库用户密码
+Database roles:	数据库角色：
+Switch deployment	切换部署
+Copy Instance ID	复制实例 ID
+Copy Query API URL	复制 Query API URL
+Disconnect deployment	断开部署连接
+Switch to database “{0}”	切换到数据库“{0}”
+No property error	无属性错误
+Size	大小
+Color	颜色
+Caption	标题
+Select a column...	选择列…
+Select a property...	选择属性…
+No condition	没有条件
+Apply	应用
+Optional	可选
+Required	必填
+Time zone	时区
+Select a date	选择日期

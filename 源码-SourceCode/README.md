@@ -6,7 +6,7 @@
 
 ## 中文
 
-这是适用于 **Neo4j Desktop 2.3.2（Windows x64）** 的第三方语言切换器，支持简体中文、English、Русский、Français、Deutsch 和日本語。选择语言时，切换器界面会立即更新。点击应用后，重启 Neo4j Desktop 即可使用所选语言。补丁覆盖常用菜单和页面，部分高级页面及提示仍使用英文。
+这是适用于 **Neo4j Desktop 2.3.2（Windows x64）** 的第三方语言切换器，支持简体中文、English、Русский、Français、Deutsch 和日本語。v1.1.0 增加了插件、安全、实例升级与迁移，以及 Query、Import、Bloom、Dashboards 等界面的译文。覆盖范围和升级步骤见 [v1.1.0 更新说明](CHANGELOG.zh-CN.txt)。
 
 ### 本地构建
 
@@ -20,13 +20,17 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Build-GuiPackage.ps1"
 
 ### 使用切换器
 
-完整解压生成的 `Neo4j-Desktop-2.3.2-Windows-x64-Language-Switcher.zip`，打开 `Neo4jDesktopLanguageSwitcher.exe`。检查自动识别的安装目录，也可浏览或粘贴路径。彻底退出 Neo4j Desktop，选择语言并点击应用，然后重新打开。构建产物运行时无需 Node.js。
+构建后可直接打开 `Neo4jDesktopLanguageSwitcher-v1.1.0.exe`。ZIP 中的 `Neo4jDesktopLanguageSwitcher.exe` 也可独立使用。确认安装目录，可浏览或粘贴路径。彻底退出 Neo4j Desktop，选择语言并应用，然后重新打开。运行切换器无需 Node.js 或 Python。
 
-首次切换时，工具会保留英文备份 `resources\app.asar.en-US.bak`。选择 **English** 可恢复英文。切换只更新界面资源，数据库和项目数据会保留。
+首次切换时，工具会保留英文备份 `resources\app.asar.en-US.bak`。保留备份即可从已识别的旧语言包直接升级。选择 **English** 可恢复英文。切换只更新界面资源，数据库和项目数据会保留。
+
+### 维护高级界面词条
+
+通用多语言词条见 `advanced-translations.tsv`，简体中文补充见 `advanced-zh-CN.tsv`。添加词条后，在源码目录运行 `node index-advanced-display.cjs <原版 app.asar> <typescript.js 路径>`，再重新构建。索引绑定到已校验的 Neo4j Desktop 2.3.2 原版资源。修改已有译文时可直接重建。
 
 ## English
 
-This third-party switcher targets **Neo4j Desktop 2.3.2 on 64-bit Windows**. It supports Simplified Chinese, English, Russian, French, German, and Japanese. The switcher UI changes as soon as you select a language. Apply the selection and reopen Neo4j Desktop to use it there. Translations cover common menus and screens. Some advanced screens and messages still appear in English.
+This third-party switcher targets **Neo4j Desktop 2.3.2 on 64-bit Windows**. It supports Simplified Chinese, English, Russian, French, German, and Japanese. Version 1.1.0 extends coverage to plugin management, security, instance upgrades and migration, Query, Import, Bloom, and Dashboards. Some messages remain in English.
 
 ### Build locally
 
@@ -40,10 +44,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Build-GuiPackage.ps1"
 
 ### Use the switcher
 
-Extract the generated `Neo4j-Desktop-2.3.2-Windows-x64-Language-Switcher.zip` and open `Neo4jDesktopLanguageSwitcher.exe`. Check the detected installation folder, or browse to it or paste the path. Quit Neo4j Desktop completely, choose a language in the switcher, apply it, and reopen Neo4j Desktop. The generated switcher runs without Node.js.
+Open the standalone `Neo4jDesktopLanguageSwitcher-v1.1.0.exe` or the executable inside the generated ZIP. Check the detected installation folder, or browse to it or paste the path. Quit Neo4j Desktop completely, choose a language, apply it, and reopen Neo4j Desktop. The switcher runs without Node.js or Python.
 
 The first switch from English keeps a backup at `resources\app.asar.en-US.bak`. Select **English** to restore it. The switcher updates interface files and preserves databases and project data.
 
 ## License
 
-The switcher source, translation tables, and documentation are available under the [MIT License](LICENSE). Build locally from your own Neo4j Desktop installation to generate the language patches.
+The switcher source, translation tables, and documentation are available under the [MIT License](../LICENSE). Build locally from your own Neo4j Desktop installation to generate the language patches.

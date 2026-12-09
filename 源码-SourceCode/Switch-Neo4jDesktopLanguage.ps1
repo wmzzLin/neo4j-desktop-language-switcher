@@ -48,8 +48,15 @@ if (-not (Test-Path -LiteralPath $desktopExe -PathType Leaf) -or
 $original = "$archive.en-US.bak"
 $staged = Join-Path $PSScriptRoot 'app.zh-CN.asar'
 $englishHash = '201a21870b41fcccf5ad6acb14bd1a74adacbad3f0fd743af87231835c800ac7'
-$chineseHash = '6252f9afef8471f5dedbc29939ab7162d6b2881be2e6b038b9c3db5799a692f2'
-$previousChineseHash = 'a37d4bde2d4848a95ab5ab165928e439081e2817eac81fc19d9adefbf6bd9749'
+$chineseHash = '3f476bfd67eff28014b13fa58de0ad543162d27c5f6727f2bea749beccc879fe'
+$legacyArchives = @{
+    'a37d4bde2d4848a95ab5ab165928e439081e2817eac81fc19d9adefbf6bd9749' = 'ChineseLegacy'
+    '6252f9afef8471f5dedbc29939ab7162d6b2881be2e6b038b9c3db5799a692f2' = 'ChineseLegacy'
+    '6fbcafaed76fcd66999c4769f3251a08f208be5060e35c45f557e7f3248b5612' = 'Russian'
+    'b05fc463bdb14116d46655768fcfb51e35d82eb0b8fed33f462f4ba9ae52ea1f' = 'French'
+    '45fc9e08205ed8f5ac621882352f3793d2ca4aa23c596bdab3c75a599f395bbf' = 'German'
+    'b2e298de12b4b207ee8474e57eb306c8dcc7e9b77ebe59747fab525da3b98129' = 'Japanese'
+}
 $patchManifest = Join-Path $PSScriptRoot 'LanguagePatches.json'
 $patches = @{}
 $archiveHashes = @{ English = $englishHash; Chinese = $chineseHash }
@@ -63,7 +70,6 @@ if (Test-Path -LiteralPath $patchManifest -PathType Leaf) {
         $patches[$name] = $entry
         $archiveHashes[$name] = $entry.ArchiveHash
     }
-    if ($archiveHashes.Chinese -ne $chineseHash) { throw 'The language package manifest is invalid.' }
 }
 
 function Get-ArchiveHash([string] $Path) {
@@ -103,13 +109,14 @@ function Expand-LanguagePatch([string] $BaseArchive, [string] $Patch, [string] $
 
 if ($Status) {
     $current = Get-ArchiveHash $archive
-    $currentLanguage = if ($current -eq $previousChineseHash) { 'ChineseLegacy' } else { 'Unknown' }
+    $currentLanguage = if ($legacyArchives.ContainsKey($current)) { $legacyArchives[$current] } else { 'Unknown' }
     foreach ($name in $archiveHashes.Keys) {
         if ($archiveHashes[$name] -eq $current) { $currentLanguage = $name; break }
     }
     [pscustomobject]@{
         InstallDir = $InstallDir
         Language = $currentLanguage
+        IsLegacy = $legacyArchives.ContainsKey($current)
         EnglishBackupExists = (Test-Path -LiteralPath $original -PathType Leaf)
     } | ConvertTo-Json -Compress
     return
@@ -131,7 +138,7 @@ try {
         throw 'Close Neo4j Desktop 2 before switching the interface language.'
     }
 
-    if ($current -ne $previousChineseHash -and $current -notin $archiveHashes.Values) {
+    if (-not $legacyArchives.ContainsKey($current) -and $current -notin $archiveHashes.Values) {
         throw 'Unexpected installed archive. Use the original Neo4j Desktop 2.3.2 Windows build.'
     }
     $backup = [NullString]::Value

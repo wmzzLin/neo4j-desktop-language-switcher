@@ -1,0 +1,8 @@
+*.asar
+*.asar.*
+*.patch
+*.exe
+*.zip
+*.tmp
+patches/
+LanguagePatches.json

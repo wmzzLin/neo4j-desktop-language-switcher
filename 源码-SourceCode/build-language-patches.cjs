@@ -35,9 +35,6 @@ for (const language of ['Chinese', 'Russian', 'French', 'German', 'Japanese']) {
     const suffix = translated.subarray(suffixStart);
     const patch = Buffer.concat([size, prefix, suffix]);
     const hash = sha256(translated);
-    if (language === 'Chinese' && hash !== '6252f9afef8471f5dedbc29939ab7162d6b2881be2e6b038b9c3db5799a692f2') {
-      throw new Error('The Chinese archive no longer matches the existing language pack.');
-    }
     fs.writeFileSync(path.join(patchFolder, language + '.patch'), patch, { flag: 'wx' });
     manifest[language] = { ArchiveHash: hash, PatchHash: sha256(patch) };
   } finally {

@@ -249,7 +249,7 @@ internal sealed class LanguageSwitcher : Form
     private bool CanSwitch()
     {
         return IsSupported() && (installation.Language == "English" || installation.EnglishBackupExists ||
-            installation.Language == Ids[language.SelectedIndex]);
+            (!installation.IsLegacy && installation.Language == Ids[language.SelectedIndex]));
     }
 
     private void SetBusy(bool value)
