@@ -1,0 +1,39 @@
+{
+  "2.3.2": {
+    "EnglishHash": "201a21870b41fcccf5ad6acb14bd1a74adacbad3f0fd743af87231835c800ac7",
+    "StandaloneChineseHash": "3f476bfd67eff28014b13fa58de0ad543162d27c5f6727f2bea749beccc879fe",
+    "LegacyArchives": {
+      "a37d4bde2d4848a95ab5ab165928e439081e2817eac81fc19d9adefbf6bd9749": "ChineseLegacy",
+      "6252f9afef8471f5dedbc29939ab7162d6b2881be2e6b038b9c3db5799a692f2": "ChineseLegacy",
+      "6fbcafaed76fcd66999c4769f3251a08f208be5060e35c45f557e7f3248b5612": "Russian",
+      "b05fc463bdb14116d46655768fcfb51e35d82eb0b8fed33f462f4ba9ae52ea1f": "French",
+      "45fc9e08205ed8f5ac621882352f3793d2ca4aa23c596bdab3c75a599f395bbf": "German",
+      "b2e298de12b4b207ee8474e57eb306c8dcc7e9b77ebe59747fab525da3b98129": "Japanese"
+    },
+    "ShellFiles": {
+      "main": "index-87r3GNfp.js",
+      "migration": "migrate-dbmss-banner.Bez6q81V.js",
+      "wrappers": "page-wrappers.q2JFxUbe.js",
+      "project": "project-page.BoXv8j0y.js",
+      "projects": "projects-page.DCjHsUVW.js",
+      "core": "src.C-a_P9we.js"
+    },
+    "ReferenceBundle": "src.IXtz-58N.js",
+    "DisplayIndex": "advanced-display-literals.json"
+  },
+  "2.3.3": {
+    "EnglishHash": "60930711743fa32369b3ebc2b0455e84670553b58dc52fe6c8143f85888b3a2e",
+    "StandaloneChineseHash": "011bec37a895507a80d6364fa2a1c428f159c20613660dde432fffb8959b926a",
+    "LegacyArchives": {},
+    "ShellFiles": {
+      "main": "index-Dq5J0IB_.js",
+      "migration": "migrate-dbmss-banner.CXpulwIS.js",
+      "wrappers": "page-wrappers.BDWXf-gR.js",
+      "project": "project-page.BwTi0pBl.js",
+      "projects": "projects-page.DoyFemMS.js",
+      "core": "src.JX1agVFl.js"
+    },
+    "ReferenceBundle": "src.CPrItGaB.js",
+    "DisplayIndex": "advanced-display-literals-2.3.3.json"
+  }
+}

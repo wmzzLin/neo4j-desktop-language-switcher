@@ -1,20 +1,21 @@
 param(
     [Parameter(Mandatory)]
-    [string] $OriginalArchive,
-    [string] $Output = (Join-Path $PSScriptRoot 'Neo4j-Desktop-2.3.2-Windows-x64-Language-Switcher-v1.1.0.zip'),
+    [string[]] $OriginalArchive,
+    [string] $Output = (Join-Path $PSScriptRoot 'Neo4j-Desktop-Windows-x64-Language-Switcher-v1.2.0.zip'),
     [string] $ExecutableOutput
 )
 
 $ErrorActionPreference = 'Stop'
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $node = (Get-Command node.exe -CommandType Application).Source
-$original = (Resolve-Path -LiteralPath $OriginalArchive).ProviderPath
+$originals = @(Resolve-Path -LiteralPath $OriginalArchive | ForEach-Object ProviderPath)
+$tempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd([IO.Path]::DirectorySeparatorChar)
 
-$stage = Join-Path ([IO.Path]::GetTempPath()) ('neo4j-language-gui-' + [Guid]::NewGuid().ToString('N'))
+$stage = Join-Path $tempRoot ('neo4j-language-gui-' + [Guid]::NewGuid().ToString('N'))
 $embeddedAssets = "$stage.zip"
 $outputPath = [IO.Path]::GetFullPath($Output)
 if (-not $ExecutableOutput) {
-    $ExecutableOutput = Join-Path ([IO.Path]::GetDirectoryName($outputPath)) 'Neo4jDesktopLanguageSwitcher-v1.1.0.exe'
+    $ExecutableOutput = Join-Path ([IO.Path]::GetDirectoryName($outputPath)) 'Neo4jDesktopLanguageSwitcher-v1.2.0.exe'
 }
 $exePath = [IO.Path]::GetFullPath($ExecutableOutput)
 if ($outputPath -eq $exePath) { throw 'The ZIP and executable must use different output paths.' }
@@ -22,9 +23,14 @@ $temporaryArchive = $outputPath + '.' + [Guid]::NewGuid().ToString('N') + '.tmp'
 $temporaryExe = $exePath + '.' + [Guid]::NewGuid().ToString('N') + '.tmp'
 New-Item -ItemType Directory -Path $stage | Out-Null
 try {
-    & $node (Join-Path $PSScriptRoot 'build-language-patches.cjs') $original $stage
+    $buildArgs = @((Join-Path $PSScriptRoot 'build-language-patches.cjs'), $originals[0], $stage) +
+        @($originals | Select-Object -Skip 1)
+    & $node @buildArgs
     if ($LASTEXITCODE -ne 0) { throw 'Failed to build the language resources.' }
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Switch-Neo4jDesktopLanguage.ps1') -Destination $stage
+    Copy-Item -LiteralPath @(
+        (Join-Path $PSScriptRoot 'Switch-Neo4jDesktopLanguage.ps1')
+        (Join-Path $PSScriptRoot 'DesktopVersions.json')
+    ) -Destination $stage
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     [IO.Compression.ZipFile]::CreateFromDirectory($stage, $embeddedAssets, [IO.Compression.CompressionLevel]::Optimal, $false)
     $executable = Join-Path $stage 'Neo4jDesktopLanguageSwitcher.exe'
@@ -51,19 +57,10 @@ try {
     Move-Item -LiteralPath $temporaryExe -Destination $exePath -Force
     Get-Item -LiteralPath $outputPath, $exePath
 } finally {
-    foreach ($name in @('Neo4jDesktopLanguageSwitcher.exe', 'LanguagePatches.json', 'Switch-Neo4jDesktopLanguage.ps1', 'README.txt', 'CHANGELOG.zh-CN.txt')) {
-        $file = Join-Path $stage $name
-        if (Test-Path -LiteralPath $file -PathType Leaf) { Remove-Item -LiteralPath $file }
+    $resolved = (Resolve-Path -LiteralPath $stage).ProviderPath
+    if ($resolved -eq $stage -and [IO.Path]::GetDirectoryName($resolved) -eq $tempRoot) {
+        Remove-Item -LiteralPath $resolved -Recurse
     }
-    $patches = Join-Path $stage 'patches'
-    if (Test-Path -LiteralPath $patches -PathType Container) {
-        foreach ($name in @('Chinese', 'Russian', 'French', 'German', 'Japanese')) {
-            $patch = Join-Path $patches ($name + '.patch')
-            if (Test-Path -LiteralPath $patch -PathType Leaf) { Remove-Item -LiteralPath $patch }
-        }
-        Remove-Item -LiteralPath $patches
-    }
-    Remove-Item -LiteralPath $stage
     foreach ($temporary in @($temporaryArchive, $temporaryExe, $embeddedAssets)) {
         if (Test-Path -LiteralPath $temporary -PathType Leaf) { Remove-Item -LiteralPath $temporary }
     }

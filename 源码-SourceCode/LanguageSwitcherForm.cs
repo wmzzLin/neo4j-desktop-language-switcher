@@ -20,6 +20,7 @@ internal sealed class LanguageSwitcher : Form
     private readonly Label version = MakeLabel(Muted);
     private readonly Label pathLabel = MakeLabel(Ink);
     private readonly TextBox path = new TextBox();
+    private readonly Timer pathDetection = new Timer { Interval = 600 };
     private readonly Button browse = new Button();
     private readonly Button detect = new Button();
     private readonly ComboBox language = new ComboBox();
@@ -114,12 +115,20 @@ internal sealed class LanguageSwitcher : Form
         apply.Click += async (sender, e) => await Apply();
         path.TextChanged += (sender, e) =>
         {
+            pathDetection.Stop();
             if (busy) return;
             installation = null;
             undetected = "Pending";
-            SetMessage("PathChanged");
+            bool canDetect = Directory.Exists(path.Text.Trim());
+            SetMessage(canDetect ? "DetectingPath" : "PathChanged");
             RefreshText();
             UpdateButtons();
+            if (canDetect) pathDetection.Start();
+        };
+        pathDetection.Tick += async (sender, e) =>
+        {
+            pathDetection.Stop();
+            if (!busy) await Detect(path.Text.Trim());
         };
         path.KeyDown += (sender, e) =>
         {
@@ -177,7 +186,7 @@ internal sealed class LanguageSwitcher : Form
     private void RefreshText()
     {
         Text = title.Text = T("Title");
-        version.Text = T("Version");
+        version.Text = VersionStatus();
         path.AccessibleName = pathLabel.Text = T("Path");
         browse.Text = T("Browse");
         detect.Text = T("Detect");
@@ -190,6 +199,7 @@ internal sealed class LanguageSwitcher : Form
 
     private async Task ChooseFolder()
     {
+        pathDetection.Stop();
         using (var picker = new FolderBrowserDialog())
         {
             picker.Description = T("PickFolder");
@@ -198,11 +208,14 @@ internal sealed class LanguageSwitcher : Form
                 picker.SelectedPath = path.Text;
             if (picker.ShowDialog(this) == DialogResult.OK)
                 await Detect(picker.SelectedPath);
+            else if (installation == null && Directory.Exists(path.Text.Trim()))
+                pathDetection.Start();
         }
     }
 
     private async Task Detect(string selectedPath, bool chooseInstalled = false)
     {
+        pathDetection.Stop();
         SetBusy(true);
         installation = null;
         path.Text = selectedPath ?? "";
@@ -216,7 +229,8 @@ internal sealed class LanguageSwitcher : Form
             if (chooseInstalled && IsSupported())
                 language.SelectedIndex = installation.Language == "ChineseLegacy" ? 0 : Array.IndexOf(Ids, installation.Language);
             RefreshText();
-            if (!IsSupported()) SetMessage("WrongVersion", true);
+            if (!installation.PackageAvailable) SetMessage("NoPackage", true);
+            else if (!IsSupported()) SetMessage("WrongVersion", true);
             else if (!CanSwitch()) SetMessage("Backup", true);
             else SetMessage("Instructions");
         }
@@ -243,7 +257,15 @@ internal sealed class LanguageSwitcher : Form
 
     private bool IsSupported()
     {
-        return installation != null && (installation.Language == "ChineseLegacy" || Array.IndexOf(Ids, installation.Language) >= 0);
+        return installation != null && !String.IsNullOrEmpty(installation.PatchVersion);
+    }
+
+    private string VersionStatus()
+    {
+        if (installation == null) return T("Version");
+        if (String.IsNullOrEmpty(installation.DesktopVersion)) return T("VersionUnreadable");
+        if (IsSupported()) return string.Format(T("VersionSelected"), installation.DesktopVersion, installation.PatchVersion);
+        return string.Format(T("VersionUnmatched"), installation.DesktopVersion);
     }
 
     private bool CanSwitch()
@@ -288,10 +310,17 @@ internal sealed class LanguageSwitcher : Form
         else if (raw.Contains("Another language switch")) key = "Concurrent";
         else if (raw.Contains("English backup")) key = "Backup";
         else if (raw.Contains("Unexpected installed archive")) key = "WrongVersion";
+        else if (raw.Contains("No language package for the installed")) key = "NoPackage";
         else if (raw.Contains("Access is denied") || raw.Contains("Access to the path") || raw.Contains("拒绝访问")) key = "Permissions";
         else if (error is FileNotFoundException || raw.IndexOf("language package", StringComparison.OrdinalIgnoreCase) >= 0) key = "Incomplete";
         SetMessage(key, true);
         lastError = raw;
         details.Visible = true;
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing) pathDetection.Dispose();
+        base.Dispose(disposing);
     }
 }

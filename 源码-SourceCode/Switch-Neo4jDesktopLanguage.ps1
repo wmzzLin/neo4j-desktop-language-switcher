@@ -7,7 +7,67 @@ param(
 
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
-if (-not $InstallDir) {
+$languageNames = @('Chinese', 'Russian', 'French', 'German', 'Japanese')
+$profilePath = Join-Path $PSScriptRoot 'DesktopVersions.json'
+$profiles = Get-Content -LiteralPath $profilePath -Raw | ConvertFrom-Json
+$patchManifest = Join-Path $PSScriptRoot 'LanguagePatches.json'
+$manifest = if (Test-Path -LiteralPath $patchManifest -PathType Leaf) {
+    Get-Content -LiteralPath $patchManifest -Raw | ConvertFrom-Json
+}
+$packages = @{}
+foreach ($release in $profiles.PSObject.Properties) {
+    $packageVersion = $release.Name
+    $englishHash = $release.Value.EnglishHash
+    $entry = if ($manifest) { $manifest.PSObject.Properties[$packageVersion] }
+    $archiveHashes = @{ English = $englishHash }
+    $patches = @{}
+    if ($entry) {
+        if ($entry.Value.EnglishHash -ne $englishHash) { throw 'The language package manifest is invalid.' }
+        foreach ($name in $languageNames) {
+            $patch = $entry.Value.Patches.$name
+            if ($patch.ArchiveHash -notmatch '^[0-9a-f]{64}$' -or $patch.PatchHash -notmatch '^[0-9a-f]{64}$') {
+                throw 'The language package manifest is invalid.'
+            }
+            $patches[$name] = $patch
+            $archiveHashes[$name] = $patch.ArchiveHash
+        }
+    } elseif (-not $manifest -and $release.Value.StandaloneChineseHash) {
+        $archiveHashes.Chinese = $release.Value.StandaloneChineseHash
+    } else {
+        continue
+    }
+    $legacy = @{}
+    foreach ($oldArchive in $release.Value.LegacyArchives.PSObject.Properties) {
+        $legacy[$oldArchive.Name] = $oldArchive.Value
+    }
+    $packages[$packageVersion] = @{
+        EnglishHash = $englishHash
+        ArchiveHashes = $archiveHashes
+        Legacy = $legacy
+        Patches = $patches
+    }
+}
+if (-not $packages.Count) { throw 'The language package manifest is invalid.' }
+
+function Get-ArchiveHash([string] $Path) {
+    $stream = [IO.File]::OpenRead($Path)
+    try {
+        $hasher = [Security.Cryptography.SHA256]::Create()
+        try { [BitConverter]::ToString($hasher.ComputeHash($stream)).Replace('-', '') }
+        finally { $hasher.Dispose() }
+    } finally {
+        $stream.Dispose()
+    }
+}
+
+function Get-DesktopVersion([string] $Executable) {
+    $info = [Diagnostics.FileVersionInfo]::GetVersionInfo($Executable)
+    if ($info.FileVersion -and $info.FileMajorPart -gt 0) {
+        '{0}.{1}.{2}' -f $info.FileMajorPart, $info.FileMinorPart, $info.FileBuildPart
+    }
+}
+
+function Find-DesktopInstallation {
     $uninstallKeys = @(
         'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
         'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
@@ -25,16 +85,31 @@ if (-not $InstallDir) {
         Join-Path $env:LOCALAPPDATA 'Programs\Neo4j Desktop 2'
         Join-Path $env:ProgramFiles 'Neo4j Desktop 2'
     )
-    $validLocations = @($locations | Where-Object {
+    $candidates = @($locations | Where-Object {
         $_ -and
         (Test-Path -LiteralPath (Join-Path $_ 'Neo4j Desktop 2.exe') -PathType Leaf) -and
         (Test-Path -LiteralPath (Join-Path $_ 'resources\app.asar') -PathType Leaf)
     } | ForEach-Object { (Get-Item -LiteralPath $_).FullName } | Select-Object -Unique)
-    if ($validLocations.Count -ne 1) {
-        throw 'Could not identify one Neo4j Desktop 2 installation. Specify its directory with -InstallDir.'
+    if ($candidates.Count -eq 1) { return $candidates[0] }
+
+    $compatible = @(foreach ($folder in $candidates) {
+        $version = Get-DesktopVersion (Join-Path $folder 'Neo4j Desktop 2.exe')
+        if (-not $version -or -not $packages.ContainsKey($version)) { continue }
+        $package = $packages[$version]
+        $hash = Get-ArchiveHash (Join-Path $folder 'resources\app.asar')
+        if ($hash -in $package.ArchiveHashes.Values -or $package.Legacy.ContainsKey($hash)) {
+            [pscustomobject]@{ Path = $folder; Version = [version]$version }
+        }
+    })
+    $compatible = @($compatible | Sort-Object Version -Descending)
+    if ($compatible.Count -eq 1 -or ($compatible.Count -gt 1 -and
+        $compatible[0].Version -gt $compatible[1].Version)) {
+        return $compatible[0].Path
     }
-    $InstallDir = $validLocations[0]
+    throw 'Could not identify one Neo4j Desktop 2 installation. Specify its directory with -InstallDir.'
 }
+
+if (-not $InstallDir) { $InstallDir = Find-DesktopInstallation }
 if (-not (Test-Path -LiteralPath $InstallDir -PathType Container)) {
     throw 'The selected installation directory does not exist.'
 }
@@ -45,35 +120,17 @@ if (-not (Test-Path -LiteralPath $desktopExe -PathType Leaf) -or
     -not (Test-Path -LiteralPath $archive -PathType Leaf)) {
     throw 'The selected directory does not contain Neo4j Desktop 2.exe and resources\app.asar.'
 }
-$original = "$archive.en-US.bak"
-$staged = Join-Path $PSScriptRoot 'app.zh-CN.asar'
-$englishHash = '201a21870b41fcccf5ad6acb14bd1a74adacbad3f0fd743af87231835c800ac7'
-$chineseHash = '3f476bfd67eff28014b13fa58de0ad543162d27c5f6727f2bea749beccc879fe'
-$legacyArchives = @{
-    'a37d4bde2d4848a95ab5ab165928e439081e2817eac81fc19d9adefbf6bd9749' = 'ChineseLegacy'
-    '6252f9afef8471f5dedbc29939ab7162d6b2881be2e6b038b9c3db5799a692f2' = 'ChineseLegacy'
-    '6fbcafaed76fcd66999c4769f3251a08f208be5060e35c45f557e7f3248b5612' = 'Russian'
-    'b05fc463bdb14116d46655768fcfb51e35d82eb0b8fed33f462f4ba9ae52ea1f' = 'French'
-    '45fc9e08205ed8f5ac621882352f3793d2ca4aa23c596bdab3c75a599f395bbf' = 'German'
-    'b2e298de12b4b207ee8474e57eb306c8dcc7e9b77ebe59747fab525da3b98129' = 'Japanese'
-}
-$patchManifest = Join-Path $PSScriptRoot 'LanguagePatches.json'
-$patches = @{}
-$archiveHashes = @{ English = $englishHash; Chinese = $chineseHash }
-if (Test-Path -LiteralPath $patchManifest -PathType Leaf) {
-    $manifest = Get-Content -LiteralPath $patchManifest -Raw | ConvertFrom-Json
-    foreach ($name in @('Chinese', 'Russian', 'French', 'German', 'Japanese')) {
-        $entry = $manifest.$name
-        if ($entry.ArchiveHash -notmatch '^[0-9a-f]{64}$' -or $entry.PatchHash -notmatch '^[0-9a-f]{64}$') {
-            throw 'The language package manifest is invalid.'
-        }
-        $patches[$name] = $entry
-        $archiveHashes[$name] = $entry.ArchiveHash
-    }
-}
+$desktopVersion = Get-DesktopVersion $desktopExe
+$package = if ($desktopVersion) { $packages[$desktopVersion] }
+$backupForVersion = if ($package) { "$archive.en-US.$desktopVersion.bak" }
 
-function Get-ArchiveHash([string] $Path) {
-    (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash
+function Get-EnglishBackup {
+    foreach ($candidate in @($backupForVersion, "$archive.en-US.bak")) {
+        if ((Test-Path -LiteralPath $candidate -PathType Leaf) -and
+            (Get-ArchiveHash $candidate) -eq $package.EnglishHash) {
+            return $candidate
+        }
+    }
 }
 
 function Test-DesktopRunning {
@@ -108,19 +165,39 @@ function Expand-LanguagePatch([string] $BaseArchive, [string] $Patch, [string] $
 }
 
 if ($Status) {
-    $current = Get-ArchiveHash $archive
-    $currentLanguage = if ($legacyArchives.ContainsKey($current)) { $legacyArchives[$current] } else { 'Unknown' }
-    foreach ($name in $archiveHashes.Keys) {
-        if ($archiveHashes[$name] -eq $current) { $currentLanguage = $name; break }
+    $currentLanguage = 'Unknown'
+    $isLegacy = $false
+    if ($package) {
+        $current = Get-ArchiveHash $archive
+        $isLegacy = $package.Legacy.ContainsKey($current)
+        if ($isLegacy) { $currentLanguage = $package.Legacy[$current] }
+        foreach ($name in $package.ArchiveHashes.Keys) {
+            if ($package.ArchiveHashes[$name] -eq $current) {
+                $currentLanguage = $name
+                $isLegacy = $false
+                break
+            }
+        }
     }
+    $matchedVersion = if ($currentLanguage -ne 'Unknown') { $desktopVersion }
     [pscustomobject]@{
         InstallDir = $InstallDir
+        DesktopVersion = $desktopVersion
+        PackageAvailable = ($null -ne $package)
+        PatchVersion = $matchedVersion
         Language = $currentLanguage
-        IsLegacy = $legacyArchives.ContainsKey($current)
-        EnglishBackupExists = (Test-Path -LiteralPath $original -PathType Leaf)
+        IsLegacy = $isLegacy
+        EnglishBackupExists = [bool]($package -and (Get-EnglishBackup))
     } | ConvertTo-Json -Compress
     return
 }
+if (-not $package) { throw 'No language package for the installed Neo4j Desktop version.' }
+$englishHash = $package.EnglishHash
+$archiveHashes = $package.ArchiveHashes
+$patches = $package.Patches
+$legacyArchives = $package.Legacy
+$staged = Join-Path $PSScriptRoot 'app.zh-CN.asar'
+
 $lock = New-Object System.Threading.Mutex($false, 'Local\Neo4jDesktopLanguageSwitch')
 $ownsLock = $false
 try {
@@ -139,17 +216,16 @@ try {
     }
 
     if (-not $legacyArchives.ContainsKey($current) -and $current -notin $archiveHashes.Values) {
-        throw 'Unexpected installed archive. Use the original Neo4j Desktop 2.3.2 Windows build.'
+        throw 'Unexpected installed archive. Use the supported original Windows build for this version.'
     }
     $backup = [NullString]::Value
-    if (Test-Path -LiteralPath $original -PathType Leaf) {
-        if ((Get-ArchiveHash $original) -ne $englishHash) { throw 'The English backup failed hash verification.' }
-        $buildInput = $original
-    } elseif ($current -eq $englishHash) {
-        $backup = $original
+    $buildInput = Get-EnglishBackup
+    if (-not $buildInput -and $current -eq $englishHash) {
+        if (Test-Path -LiteralPath $backupForVersion) { throw 'The English backup failed hash verification.' }
+        $backup = $backupForVersion
         $buildInput = $archive
-    } else {
-        throw 'The English backup was not found.'
+    } elseif (-not $buildInput) {
+        throw 'The English backup was not found or failed hash verification.'
     }
 
     $temporary = "$archive.$([Guid]::NewGuid().ToString('N')).tmp"
@@ -157,7 +233,7 @@ try {
         if ($Language -eq 'English') {
             Copy-Item -LiteralPath $buildInput -Destination $temporary
         } elseif ($patches.ContainsKey($Language)) {
-            $patch = Join-Path $PSScriptRoot "patches\$Language.patch"
+            $patch = Join-Path $PSScriptRoot "patches\$desktopVersion\$Language.patch"
             if (-not (Test-Path -LiteralPath $patch -PathType Leaf)) {
                 throw 'The requested language package is missing.'
             }
@@ -174,7 +250,9 @@ try {
             if ($LASTEXITCODE -ne 0) { throw 'Failed to generate the localized archive.' }
         }
         if ((Get-ArchiveHash $temporary) -ne $expected) { throw 'The replacement archive failed hash verification.' }
-        if ((Get-ArchiveHash $archive) -ne $current) { throw 'The installed archive changed during patching.' }
+        if ((Get-ArchiveHash $archive) -ne $current -or (Get-DesktopVersion $desktopExe) -ne $desktopVersion) {
+            throw 'The installed application changed during patching.'
+        }
         if (Test-DesktopRunning) {
             throw 'Close Neo4j Desktop 2 before switching the interface language.'
         }

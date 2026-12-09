@@ -1,10 +1,9 @@
-const { createHash } = require('node:crypto');
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const advanced = require('./advanced-localization.cjs');
+const { identifyArchive, sha256 } = require('./archive-profile.cjs');
 
-const originalHash = '201a21870b41fcccf5ad6acb14bd1a74adacbad3f0fd743af87231835c800ac7';
 const language = process.argv[4] ?? 'Chinese';
 const languages = ['Russian', 'French', 'German', 'Japanese'];
 const translations = language === 'Chinese'
@@ -12,13 +11,11 @@ const translations = language === 'Chinese'
   : loadTranslations(language);
 const advancedTranslations = advanced.loadAdvancedTranslations(language, translations);
 const input = process.argv[2];
-if (!input) throw new Error('Provide an original English Neo4j Desktop 2.3.2 archive.');
+if (!input) throw new Error('Provide a supported original English Neo4j Desktop archive.');
 const output = process.argv[3] ?? path.join(__dirname, 'app.zh-CN.asar');
 const archive = fs.readFileSync(input);
-const sha256 = (data) => createHash('sha256').update(data).digest('hex');
-if (sha256(archive) !== originalHash) {
-  throw new Error('Expected the original Windows Neo4j Desktop 2.3.2 archive.');
-}
+const profile = identifyArchive(archive);
+const locations = require('./' + profile.DisplayIndex);
 
 const headerSize = archive.readUInt32LE(4);
 const jsonSize = archive.readUInt32LE(12);
@@ -70,17 +67,10 @@ function edit(entry, name, translate) {
 }
 
 const rendererFiles = header.files.src.files.assets.files.public.files.assets.files;
-const desktopFiles = [
-  'index-87r3GNfp.js',
-  'migrate-dbmss-banner.Bez6q81V.js',
-  'page-wrappers.q2JFxUbe.js',
-  'project-page.BoXv8j0y.js',
-  'projects-page.DCjHsUVW.js',
-  'src.C-a_P9we.js',
-];
+const desktopFiles = Object.values(profile.ShellFiles);
 let substitutions = 0;
 let modifiedFiles = 0;
-for (const name of new Set([...desktopFiles, ...advanced.files])) {
+for (const name of new Set([...desktopFiles, ...Object.keys(locations)])) {
   let count = 0;
   const translateLiteral = (match, english) => {
     if (!Object.hasOwn(translations, english)) return match;
@@ -88,17 +78,17 @@ for (const name of new Set([...desktopFiles, ...advanced.files])) {
     return JSON.stringify(translations[english]);
   };
   const displayText = {
-    'index-87r3GNfp.js': ['Connected to Aura', 'Connect to Aura', 'Restore terminal', 'Minimize terminal', 'Terminal', 'All instances'],
-    'page-wrappers.q2JFxUbe.js': ['Personal', 'All projects', 'All instances', 'Unassigned'],
-    'project-page.BoXv8j0y.js': ['All instances'],
-    'projects-page.DCjHsUVW.js': [
+    [profile.ShellFiles.main]: ['Connected to Aura', 'Connect to Aura', 'Restore terminal', 'Minimize terminal', 'Terminal', 'All instances'],
+    [profile.ShellFiles.wrappers]: ['Personal', 'All projects', 'All instances', 'Unassigned'],
+    [profile.ShellFiles.project]: ['All instances'],
+    [profile.ShellFiles.projects]: [
       'Create your first project', 'Create your first instance', 'Create project', 'Get started',
       'Create a local Neo4j instance and assign it to a project along the way. Projects keep related instances and resources together, so your work is easier to navigate.',
       'Instance', 'Instances', 'Connection', 'Connections',
     ],
   };
   const changed = edit(rendererFiles[name], name, (source) => {
-    const indexed = advanced.translateFile(name, source, advancedTranslations);
+    const indexed = advanced.translateFile(locations[name] ?? [], source, advancedTranslations);
     count += indexed.count;
     if (!desktopFiles.includes(name)) return indexed.text;
     let localized = indexed.text.replace(
@@ -117,7 +107,7 @@ for (const name of new Set([...desktopFiles, ...advanced.files])) {
   }
 }
 if (modifiedFiles < desktopFiles.length) throw new Error('Expected localized renderer modules were not updated.');
-console.log(`${language}: ${substitutions} display literals in ${modifiedFiles} renderer modules.`);
+console.log(`${profile.version} ${language}: ${substitutions} display literals in ${modifiedFiles} renderer modules.`);
 
 const nativeMenu = {
   File: '文件', Edit: '编辑', View: '视图', Terminal: '终端', Help: '帮助',

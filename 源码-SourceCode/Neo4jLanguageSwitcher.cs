@@ -6,11 +6,12 @@ using System.Reflection;
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Json;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Neo4j Desktop Language Switcher")]
-[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.2.0.0")]
 
 internal static class Program
 {
@@ -27,12 +28,13 @@ internal static class Program
 internal static class PackageContent
 {
     private static readonly object Sync = new object();
-    private static readonly string[] Files =
+    private static readonly string[] PackageFiles =
     {
-        "Switch-Neo4jDesktopLanguage.ps1", "LanguagePatches.json",
-        "patches/Chinese.patch", "patches/Russian.patch", "patches/French.patch",
-        "patches/German.patch", "patches/Japanese.patch"
+        "Switch-Neo4jDesktopLanguage.ps1", "DesktopVersions.json", "LanguagePatches.json"
     };
+    private static readonly Regex PatchFile = new Regex(
+        @"\Apatches/[0-9]+\.[0-9]+\.[0-9]+/(Chinese|Russian|French|German|Japanese)\.patch\z",
+        RegexOptions.CultureInvariant);
     private static string directory;
 
     public static string GetDirectory()
@@ -45,21 +47,26 @@ internal static class PackageContent
             {
                 if (stream == null)
                     throw new FileNotFoundException("Embedded language package is missing.");
-                Directory.CreateDirectory(Path.Combine(temp, "patches"));
+                Directory.CreateDirectory(temp);
                 try
                 {
                     using (var zip = new ZipArchive(stream, ZipArchiveMode.Read))
                     {
-                        foreach (var file in Files)
+                        foreach (var entry in zip.Entries)
                         {
-                            var entry = zip.GetEntry(file) ?? zip.GetEntry(file.Replace('/', '\\'));
-                            if (entry == null)
-                                throw new InvalidDataException("Missing embedded file: " + file);
+                            var file = entry.FullName.Replace('\\', '/');
+                            if (Array.IndexOf(PackageFiles, file) < 0 && !PatchFile.IsMatch(file))
+                                throw new InvalidDataException("Unexpected embedded file: " + file);
+                            var target = Path.Combine(temp, file);
+                            Directory.CreateDirectory(Path.GetDirectoryName(target));
                             using (var input = entry.Open())
-                            using (var output = new FileStream(Path.Combine(temp, file), FileMode.CreateNew))
+                            using (var output = new FileStream(target, FileMode.CreateNew))
                                 input.CopyTo(output);
                         }
                     }
+                    foreach (var file in PackageFiles)
+                        if (!File.Exists(Path.Combine(temp, file)))
+                            throw new InvalidDataException("Missing embedded file: " + file);
                     directory = temp;
                 }
                 catch
@@ -94,6 +101,9 @@ internal static class PackageContent
 internal sealed class Installation
 {
     [DataMember] public string InstallDir { get; set; }
+    [DataMember] public string DesktopVersion { get; set; }
+    [DataMember] public string PatchVersion { get; set; }
+    [DataMember] public bool PackageAvailable { get; set; }
     [DataMember] public string Language { get; set; }
     [DataMember] public bool IsLegacy { get; set; }
     [DataMember] public bool EnglishBackupExists { get; set; }

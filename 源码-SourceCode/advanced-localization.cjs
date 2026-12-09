@@ -2,7 +2,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const columns = ['Chinese', 'Russian', 'French', 'German', 'Japanese'];
-const locations = require('./advanced-display-literals.json');
 
 function readTable(name, fields, column, translations) {
   const lines = fs.readFileSync(path.join(__dirname, name), 'utf8').trimEnd().split(/\r?\n/);
@@ -32,18 +31,18 @@ function loadAdvancedTranslations(language, base) {
   return translations;
 }
 
-function translateFile(name, source, translations) {
+function translateFile(locations, source, translations) {
   let endOfPrevious = 0;
   let count = 0;
   const output = [];
-  for (const [start, end, key, expressions] of locations[name] ?? []) {
+  for (const [start, end, key, expressions] of locations) {
     const normalized = key.trim();
     const spacing = normalized !== key;
     const translated = translations[key] ?? (spacing ? translations[normalized] : undefined);
     if (!translated || translated === key) continue;
 
     if (start < endOfPrevious || end > source.length || !['"', "'", '`'].includes(source[start])) {
-      throw new Error(`Invalid localization location in ${name}: ${key}`);
+      throw new Error(`Invalid localization location: ${key}`);
     }
     const replacement = spacing && !Object.hasOwn(translations, key)
       ? key.slice(0, key.indexOf(normalized)) + translated + key.slice(key.indexOf(normalized) + normalized.length)
@@ -66,4 +65,4 @@ function translateFile(name, source, translations) {
   return { text: output.join(''), count };
 }
 
-module.exports = { loadAdvancedTranslations, translateFile, files: Object.keys(locations) };
+module.exports = { loadAdvancedTranslations, translateFile };

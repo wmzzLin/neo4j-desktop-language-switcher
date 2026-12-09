@@ -1,14 +1,12 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { createHash } = require('node:crypto');
+const { identifyArchive } = require('./archive-profile.cjs');
 
 const [original, typescriptPath = 'typescript'] = process.argv.slice(2);
-if (!original) throw new Error('Provide the original Neo4j Desktop 2.3.2 Windows x64 app.asar.');
+if (!original) throw new Error('Provide a supported original Neo4j Desktop Windows x64 app.asar.');
 const ts = require(typescriptPath);
 const archive = fs.readFileSync(original);
-if (createHash('sha256').update(archive).digest('hex') !== '201a21870b41fcccf5ad6acb14bd1a74adacbad3f0fd743af87231835c800ac7') {
-  throw new Error('Unexpected original archive.');
-}
+const profile = identifyArchive(archive);
 const header = JSON.parse(archive.toString('utf8', 16, 16 + archive.readUInt32LE(12)));
 const data = archive.subarray(8 + archive.readUInt32LE(4));
 const assets = header.files.src.files.assets.files.public.files.assets.files;
@@ -19,7 +17,7 @@ const keys = new Set([
   'subtitle', 'subTitle', 'emptyStateText', 'headerName', 'tooltipText', 'successMessage',
   'errorMessage', 'dialogTitle', 'text', 'labelText', 'titleText', 'confirmLabel', 'cancelLabel', 'emptyText',
 ]);
-const modules = /^(advanced-grid|aura-.*-page|auth-log-modal|community-punch-out-modal|cypher-reference-tab|dbms-action-message|desktop-main|index-87|migrate-dbmss-banner|neo4j-version-select|nx-view|open-path-button|page-boundary|page-wrappers|plugins|progress-task-list|project-|projects-|security|src\.|stats-and-monitoring|upgrade|use-desktop-toast|use-toggle-dbms-run-status|widget-settings)/;
+const modules = /^(advanced-grid|aura-.*-page|auth-log-modal|community-punch-out-modal|cypher-reference-tab|dbms-action-message|desktop-main|index-|migrate-dbmss-banner|neo4j-version-select|nx-view|open-path-button|page-boundary|page-wrappers|plugins|progress-task-list|project-|projects-|security|src\.|stats-and-monitoring|upgrade|use-desktop-toast|use-toggle-dbms-run-status|widget-settings)/;
 const table = (name) => fs.readFileSync(path.join(__dirname, name), 'utf8').trimEnd().split(/\r?\n/).map((row) => row.split('\t')[0]);
 const translated = new Set([
   ...Object.keys(require('./neo4j-desktop-zh-CN.json')),
@@ -64,7 +62,7 @@ function candidates(file, text) {
     if (ts.isPropertyAssignment(node) && (ts.isIdentifier(node.name) || ts.isStringLiteralLike(node.name))) {
       const prop = node.name.text;
       // This bundle contains API and Cypher reference metadata as well as UI.
-      const referenceMetadata = file.startsWith('src.IXtz-') && ['description', 'text', 'title', 'message', 'label'].includes(prop);
+      const referenceMetadata = file === profile.ReferenceBundle && ['description', 'text', 'title', 'message', 'label'].includes(prop);
       if (keys.has(prop) && !referenceMetadata) add(node.initializer, prop);
     }
     ts.forEachChild(node, (child) => { pending.push(child); });
@@ -87,6 +85,6 @@ for (const [file, entry] of Object.entries(assets)) {
 }
 const entries = Object.entries(edits).map(([file, rows]) =>
   '  ' + JSON.stringify(file) + ': [\n' + rows.map((row) => '    ' + JSON.stringify(row)).join(',\n') + '\n  ]');
-fs.writeFileSync(path.join(__dirname, 'advanced-display-literals.json'), '{\n' + entries.join(',\n') + '\n}\n');
-console.log(Object.keys(edits).length + ' renderer modules, ' + Object.values(edits).flat().length + ' indexed display literals.');
+fs.writeFileSync(path.join(__dirname, profile.DisplayIndex), '{\n' + entries.join(',\n') + '\n}\n');
+console.log(profile.version + ': ' + Object.keys(edits).length + ' renderer modules, ' + Object.values(edits).flat().length + ' indexed display literals.');
 
